@@ -3,6 +3,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('n-'+k))??d}catch{r
 // التاريخ المحلي (وليس UTC)
 const key=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const after=n=>{const d=new Date();d.setDate(d.getDate()+n);return key(d)};
+const party=()=>{for(let i=0;i<24;i++){const e=document.createElement('b');e.className='fx';e.textContent='✦';e.style.cssText=`right:${Math.random()*100}vw;animation-delay:${Math.random()/2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}};
 const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',2500)};
 let Q,month=new Date(),sel=key(),hide=false,cur=null;
 let log=get('prayers',{}),mem=get('mem',{}),fav=get('fav',[]),act=get('act',{}),opt=get('opt',{rec:'ar.alafasy',rep:1,goal:5,fs:28});
@@ -14,15 +15,19 @@ const streak=()=>{let n=0,i=count(key())==5?0:-1;while(count(after(i))==5){n++;i
 const global=(s,a)=>Q.slice(0,s-1).reduce((t,x)=>t+x[1].length,0)+a;
 const BAS=()=>Q[0][1][0];
 
-function home(){const p=count(key()),r=today().read.length,last=get('last'),due=Object.keys(mem).filter(k=>mem[k].due<=key()).length,
-pc=Math.round((p/5+Math.min(r/opt.goal,1))*50);
-return `<section class="hero"><div class="ring" style="--p:${pc}"><b>${pc}%</b></div><div><h1>${pc==100?'أتممت وردك وصلواتك اليوم، تقبّل الله':'خطوة صغيرة تكفي لتبدأ'}</h1>الصلوات ${p} من 5، والورد ${r} من ${opt.goal} آيات<br>أيام متتالية بالصلوات الخمس: ${streak()}</div></section>
-<div class="grid"><a class="card" href="#s/${last?last[0]+'/'+last[1]:1}"><h2>تابع القراءة</h2>${last?'سورة '+Q[last[0]-1][0]+'، الآية '+last[1]:'ابدأ من الفاتحة'}</a>
-<a class="card" href="#memorize"><h2>مراجعة اليوم</h2>${due?due+' آية تنتظرك':'لا مراجعة مستحقة'}</a>
-<a class="card" href="#prayers"><h2>سجّل صلاتك</h2>بالبيت أو بالمسجد</a>
-<a class="card" href="#adhkar"><h2>أذكارك</h2>الصباح والمساء وبعد الصلاة</a>
-<a class="card" href="#fav"><h2>المفضلة</h2>${fav.length} آية</a></div>
-<label>وردي اليومي (آيات): <input id="goal" type="number" min="1" value="${opt.goal}" size="4"></label>`}
+function home(){const t=today(),p=count(key()),r=t.read.length,last=get('last'),due=Object.keys(mem).filter(k=>mem[k].due<=key()).length,
+dh=Object.values(t.dh).reduce((x,y)=>x+y,0),pc=Math.round((p/5+Math.min(r/opt.goal,1)+Math.min(dh/100,1))/3*100),
+reads=Object.values(act).reduce((x,d)=>x+d.read.length,0),prs=Object.keys(log).reduce((x,d)=>x+count(d),0),done=Object.values(mem).reduce((x,m)=>x+m.step,0),
+pts=prs*10+reads*2+done*5,st=streak(),
+[vs,va]=[[13,28],[2,152],[94,5],[29,69],[54,17],[20,114],[2,286]][new Date().getDay()],
+week=[-6,-5,-4,-3,-2,-1,0].map(i=>{const d=after(i);return `<div><span style="height:${count(d)*18+4}px"></span><small>${new Date(d+'T12:00').toLocaleDateString('ar-JO',{weekday:'short'})}</small></div>`}).join(''),
+badges=[['🌱','أول صلاة مسجلة',prs,1],['🕌','يوم كامل',Object.keys(log).some(d=>count(d)==5)?1:0,1],['🔥','7 أيام متتالية',st,7],['📖','قراءة 100 آية',reads,100],['🧠','10 مراجعات متقنة',done,10],['🏆','1000 نقطة',pts,1000]];
+return `<section class="hero"><div class="ring" style="--p:${pc}"><b>${pc}%</b></div><div><h1>${pc==100?'أتممت يومك، تقبّل الله':pc?'أحسنت، واصل':'ابدأ بخطوة صغيرة'}</h1><div class="chips"><span>المستوى ${Math.floor(pts/200)+1}</span><span>${pts} نقطة</span><span>🔥 ${st} يوم</span></div></div></section>
+<blockquote class="card"><div class="q">${Q[vs-1][1][va-1]}</div><small>سورة ${Q[vs-1][0]}، الآية ${va}</small></blockquote>
+<h2>مهام اليوم</h2><div class="grid">${[['#prayers','☾','الصلوات',p,5],['#s/'+(last?last.join('/'):1),'۞','ورد القرآن',r,opt.goal],['#adhkar','✦','الأذكار',dh,100],['#memorize','✎','المراجعة',due?0:1,1]].map(x=>`<a class="card task ${x[3]>=x[4]?'full':''}" href="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[2]=='المراجعة'?(due?due+' آية مستحقة':'لا شيء مستحق'):Math.min(x[3],x[4])+' من '+x[4]}</small><progress max="${x[4]}" value="${x[3]}"></progress></a>`).join('')}</div>
+<h2>صلواتك هذا الأسبوع</h2><div class="card week">${week}</div>
+<h2>أوسمتك</h2><div class="grid badges">${badges.map(b=>`<div class="card ${b[2]>=b[3]?'':'locked'}"><i>${b[0]}</i><b>${b[1]}</b><progress max="${b[3]}" value="${b[2]}"></progress></div>`).join('')}</div>
+<div class="row"><a class="btn" href="#fav">المفضلة (${fav.length})</a><label>وردي اليومي: <input id="goal" type="number" min="1" value="${opt.goal}" style="width:80px"></label></div>`}
 
 function list(){return `<h1>المصحف الشريف</h1><input id="find" placeholder="ابحث باسم السورة أو رقمها" style="width:100%"><div class="grid">${Q.map((s,i)=>`<a class="card sura" data-n="${s[0]} ${i+1}" href="#s/${i+1}"><span class="q">${s[0]}</span><br>${i+1}، آياتها ${s[1].length}</a>`).join('')}</div>`}
 
@@ -65,7 +70,7 @@ app.onclick=e=>{if(e.target.matches('.hide .ayah .q'))return e.target.classList.
 const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=b.closest('.ayah')?.dataset.k;
 if(d.do=='play')return play(k);
 if(d.do=='taf')return tafsir(k,b.closest('.ayah').querySelector('.taf'));
-if(d.do=='read'){const r=today().read;if(!r.includes(k)){r.push(k);if(r.length==opt.goal)toast('أتممت ورد اليوم، بارك الله فيك')}set('last',k.split(':').map(Number))}
+if(d.do=='read'){const r=today().read;if(!r.includes(k)){r.push(k);if(r.length==opt.goal)party(),toast('أتممت ورد اليوم، بارك الله فيك')}set('last',k.split(':').map(Number))}
 if(d.do=='mem'){mem[k]?delete mem[k]:mem[k]={step:0,due:key()}}
 if(d.do=='ok'){const s=mem[k].step;mem[k]={step:s+1,due:after([1,3,7,14,30][Math.min(s,4)])};toast('أحسنت، ثبّتها الله في صدرك')}
 if(d.do=='again'){mem[k]={step:0,due:key()};play(k)}
@@ -74,7 +79,7 @@ if(d.do=='hide')hide=!hide;
 if(d.do=='big')opt.fs=Math.min(44,opt.fs+3);if(d.do=='small')opt.fs=Math.max(22,opt.fs-3);
 if(d.day)sel=d.day;
 if(d.mo)month=new Date(month.getFullYear(),month.getMonth()+ +d.mo,1);
-if(d.pr){const j=d.pr[0],v=d.pr[1];log[sel]??={};log[sel][j]=log[sel][j]==v?'':v;if(count(sel)==5)toast('اكتملت الصلوات الخمس، تقبّل الله')}
+if(d.pr){const j=d.pr[0],v=d.pr[1];log[sel]??={};log[sel][j]=log[sel][j]==v?'':v;if(count(sel)==5)party(),toast('اكتملت الصلوات الخمس، تقبّل الله')}
 if(d.dh){const h=today().dh;h[d.dh]=Math.min(+d.max,(h[d.dh]||0)+1);navigator.vibrate?.(15)}
 if(d.reset)Object.keys(today().dh).filter(x=>x.startsWith(d.reset)).forEach(x=>delete today().dh[x]);
 set('prayers',log);set('mem',mem);set('fav',fav);set('act',act);set('opt',opt);render(true)};
@@ -82,5 +87,5 @@ app.onchange=e=>{const t=e.target;if(['rec','rep','goal'].includes(t.id)){opt[t.
 app.oninput=e=>{if(e.target.id=='find')document.querySelectorAll('.sura').forEach(c=>{const n=s=>s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآٱ]/g,'ا');c.hidden=!n(c.dataset.n).includes(n(e.target.value.trim()))})};
 $('#theme').onclick=()=>set('dark',document.documentElement.classList.toggle('dark'));
 if(get('dark'))document.documentElement.classList.add('dark');
-fetch('data/quran.json').then(r=>r.json()).then(d=>{Q=d;onhashchange=render;render()}).catch(()=>app.textContent='تعذّر تحميل المصحف. شغّل الموقع من خادم (وليس بفتح الملف مباشرة).');
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+if(window.QURAN){Q=window.QURAN;onhashchange=render;render()}else app.textContent='ملف quran.js غير موجود. ارفعه بجانب index.html.';
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

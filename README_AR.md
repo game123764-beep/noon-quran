@@ -1,8 +1,10 @@
 # ن — رفيقك مع القرآن
 
-## التشغيل
-ارفع محتويات المجلد إلى استضافة HTTPS (مثل GitHub Pages). للتجربة على الحاسوب: `python3 -m http.server` ثم افتح http://localhost:8000
-فتح index.html بالنقر المزدوج لا يعمل.
+## الرفع على GitHub Pages
+1. فك الضغط.
+2. في المستودع: Add file ثم Upload files، واسحب كل الملفات (كلها بلا مجلدات) ثم Commit.
+3. Settings ثم Pages: اختر Deploy from a branch ثم main و /(root).
+4. انتظر دقيقة ثم حدّث الصفحة بـ Ctrl+F5.
 
 ## المصادر
 - النص: حزمة quran-json 3.1.2 (رسم عثماني). قورنت حروف الآيات الـ6236 مع fawazahmed0/quran-api (ara-quranuthmanihaf) فتطابقت. لم تُقارن الحركات وعلامات الضبط، فيلزم مراجعتها على مصحف معتمد قبل النشر للعامة.

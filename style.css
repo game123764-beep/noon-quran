@@ -36,3 +36,10 @@ progress{width:100%;height:7px;accent-color:#b89245}
 @media(max-width:899px){.grid{grid-template-columns:repeat(2,1fr)}nav a{text-align:center;padding:4px 8px}#player{bottom:72px}}
 @media(prefers-reduced-motion:reduce){.fx{display:none}a.card{transition:none}}
 nav a.brand.on{background:none}@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.badges{grid-template-columns:repeat(3,1fr)}}
+
+.leaf{background:var(--card);border:3px double #b89245;border-radius:8px;padding:10px 18px;box-shadow:0 10px 30px #0002;max-width:640px;margin:auto}.leaf header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font-size:13px}.leaf footer{text-align:center;border-top:1px solid var(--line)}
+.text{text-align:justify;text-align-last:center}.text h3{text-align:center;text-align-last:center;border:1px solid #b89245;border-radius:30px;margin:8px 0;font-family:U}.bas{text-align:center;text-align-last:center}.v{cursor:pointer}.v.sel,.v.playing{background:#b8924540;border-radius:6px}.hide .v{filter:blur(8px)}.hide .v.show{filter:none}
+.turn{justify-content:space-between;max-width:640px;margin:10px auto}.jump>*{flex:1;min-width:0}
+main>.card{margin:10px 0}.dhikr{background:none;border:0;padding:0}.hd{white-space:pre-line;line-height:2.2}summary{cursor:pointer;color:#b89245}
+.badges button{font:inherit;color:inherit}.badges .earned{border:2px solid #b89245;background:linear-gradient(#b8924533,var(--card))}.badges i{width:58px;height:58px;line-height:58px;margin:auto;border-radius:50%;background:#003522;border:2px solid #b89245}
+@media(max-width:899px){nav a{padding:4px;font-size:11px}.leaf{padding:8px 10px}}

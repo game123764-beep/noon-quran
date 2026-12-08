@@ -68,3 +68,4 @@ body.reading{padding-bottom:0}.reading main{display:flex;flex-direction:column;h
 @media(min-width:900px){.reading main{height:100dvh}.reading:has(#player:not([hidden])) main{height:calc(100dvh - 70px)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 #toast{top:auto;bottom:calc(80px + env(safe-area-inset-bottom))}.reading .leaf footer{margin-top:2px}
+.times{background:#003522;color:#f9e9c6;border:1px solid #b89245;border-radius:22px;padding:12px 16px;margin:12px 0}.times .row{justify-content:space-between}.times h2{margin:0}#count{font-size:26px;font-variant-numeric:tabular-nums}.five{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}.five div{border-radius:12px;padding:4px 0}.five .on{background:#f9e9c6;color:#003522}.five small,.five b{display:block;font-size:12px}

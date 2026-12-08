@@ -17,7 +17,7 @@ const BAS=()=>Q[0][1][0];
 
 let BADGES=[];
 const fajr=()=>{let best=0,run=0,prev='';Object.keys(log).filter(d=>log[d][0]=='m').sort().forEach(d=>{const p=new Date(prev+'T12:00');p.setDate(p.getDate()+1);run=prev&&key(p)==d?run+1:1;best=Math.max(best,run);prev=d});return best};
-const showBadge=i=>{const b=BADGES[i];alert(`${b[0]} ${b[1]}\n${b[2]}\nتقدمك: ${Math.min(b[3],b[4])} من ${b[4]}`)};
+let showBadge=i=>{const b=BADGES[i];alert(`${b[0]} ${b[1]}\n${b[2]}\nتقدمك: ${Math.min(b[3],b[4])} من ${b[4]}`)};
 function home(){const t=today(),p=count(key()),r=t.read.length,last=get('last'),due=Object.keys(mem).filter(k=>mem[k].due<=key()).length,
 dh=Object.values(t.dh).reduce((x,y)=>x+y,0),pc=Math.round((p/5+Math.min(r/opt.goal,1)+Math.min(dh/100,1))/3*100),
 reads=Object.values(act).reduce((x,d)=>x+d.read.length,0),prs=Object.keys(log).reduce((x,d)=>x+count(d),0),done=Object.values(mem).reduce((x,m)=>x+m.step,0),

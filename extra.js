@@ -6,7 +6,7 @@ return `<div class="bar"><button class="btn on" data-do="playpage">▶ استم�
 ${q('.leaf').outerHTML}
 <div class="turn">${n<604?`<a class="btn" href="#p/${n+1}">التالية</a>`:'<span></span>'}<button class="btn ${pages.includes(n)?'on':''}" data-do="readpage">${pages.includes(n)?'قرأتها ✓':'أتممت قراءتها'}</button>${n>1?`<a class="btn" href="#p/${n-1}">السابقة</a>`:'<span></span>'}</div>
 ${q('#act').outerHTML}<div class="sheet" id="tafs" hidden></div>`})(mushaf);
-function fit(){const t=$('.text');if(!t||opt.fit===false)return;const box=$('.leaf .body')||t;let lo=17,hi=40;while(lo<hi){const m=Math.ceil((lo+hi)/2);t.style.fontSize=m+'px';t.scrollHeight<=t.clientHeight+1?lo=m:hi=m-1}t.style.fontSize=lo+'px'}
+function fit(){const t=$('.text');if(!t||opt.fit===false)return;const box=$('.leaf .body')||t;let lo=14,hi=40;while(lo<hi){const m=Math.ceil((lo+hi)/2);t.style.fontSize=m+'px';t.scrollHeight<=t.clientHeight+1?lo=m:hi=m-1}t.style.fontSize=lo+'px'}
 async function pageTafsir(){const s=$('#tafs'),n=page;s.hidden=false;const x='<button class="btn" data-do="close">إغلاق</button>';s.innerHTML=x+'<p>جارٍ جلب التفسير…</p>';try{const r=await(await fetch(`https://api.alquran.cloud/v1/page/${n}/ar.muyassar`)).json();if(r.code!=200)throw 0;s.innerHTML=x+'<h2>التفسير الميسر</h2>'+r.data.ayahs.map(v=>`<p><b>${v.surah.name}، ${AR(v.numberInSurah)}</b><br>${v.text}</p>`).join('')}catch{s.innerHTML=x+'<p>تعذّر جلب التفسير. تحقق من الإنترنت.</p>'}}
 const run=f=>{let best=0,r=0,prev='';Object.keys({...log,...act}).sort().filter(f).forEach(d=>{const p=new Date(prev+'T12:00');p.setDate(p.getDate()+1);r=prev&&key(p)==d?r+1:1;best=Math.max(best,r);prev=d});return best};
 function allBadges(){const L=Object.values(log).flatMap(v=>Object.values(v)),prs=L.filter(Boolean).length,mq=L.filter(x=>x=='m').length,reads=Object.values(act).reduce((s,d)=>s+d.read.length,0),done=Object.values(mem).reduce((s,m)=>s+m.step,0),
@@ -44,4 +44,4 @@ base(e)};
 install=()=>{if(ask){ask.prompt();ask=null;return}const ios=/iphone|ipad/i.test(navigator.userAgent);document.body.insertAdjacentHTML('beforeend',`<div class="sheet" id="how" onclick="this.remove()"><img src="icon-192.png" width="80" alt=""><h2>ثبّت «ن» على هاتفك</h2><p>${ios?'افتح الموقع في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».':'افتح الموقع في Chrome، اضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'}</p><button class="btn on">حسناً</button></div>`)};
 const r0=render;render=k=>{r0(k);const v=location.hash.slice(1).split('/')[0];document.body.classList.toggle('reading',['p','s','quran'].includes(v));if(k!==true){app.classList.remove('in');void app.offsetWidth;app.classList.add('in')}if(document.body.classList.contains('reading'))document.fonts.ready.then(fit)};
 onhashchange=render;addEventListener('resize',fit);app.style.visibility='';render();
-setTimeout(()=>$('#splash')?.remove(),1700);
+setTimeout(()=>$('#splash')?.remove(),2400);

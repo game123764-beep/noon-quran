@@ -1,0 +1,34 @@
+// ===== الأحاديث الكاملة: صحيح البخاري وصحيح مسلم =====
+const HN={b:'صحيح البخاري',m:'صحيح مسلم',x:'أحاديث مختارة'},CH={},NRM={};let hmem=get('hmem',{});
+const nz=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const SR=new RegExp('صلى\\s+ا[\\u064B-\\u065F]*ل[\\u064B-\\u065F]*ل[\\u064B-\\u065F]*ه[\\u064B-\\u065F]*\\s+ع[\\u064B-\\u065F]*ل[\\u064B-\\u065F]*ي[\\u064B-\\u065F]*ه[\\u064B-\\u065F]*\\s+و[\\u064B-\\u065F]*س[\\u064B-\\u065F]*ل[\\u064B-\\u065F]*م');
+const split=t=>{const m=t.match(SR);if(!m||m.index+m[0].length>t.length*.8)return['',t];const i=m.index+m[0].length;return[t.slice(0,i),t.slice(i).replace(/^[\s:،]+/,'')]};
+async function chunk(c,i){const k=c+i;if(!CH[k]){CH[k]=await(await fetch(`hadith_${k}.json`)).json();NRM[k]={};for(const b in CH[k])NRM[k][b]=CH[k][b].map(h=>nz(h[1]))}return CH[k]}
+const hcard=(c,n,t,extra='')=>{const[s,m]=split(t),k=`h:${c}:${n}`;return `<div class="card hc"><div class="row"><b>${HN[c]}، رقم ${n}</b></div><p class="hd">${s?`<span class="sn">${s}</span> `:''}${m}</p>${extra}<div class="row"><button class="btn ${mem[k]?'on':''}" data-hs="${c}|${n}">${mem[k]?'في خطة الحفظ ✓':'احفظ الحديث'}</button><button class="btn" data-hc="${c}|${n}">نسخ</button></div></div>`};
+const find=(c,n)=>c=='x'?HD[n]?.[2]:hmem[`h:${c}:${n}`]||document.querySelector(`[data-hs="${c}|${n}"]`)?.closest('.hc')?.querySelector('.hd')?.textContent;
+hadith=()=>{const[,c,b]=location.hash.slice(1).split('/'),ks=Object.keys(HD),d=HD[ks[Math.floor(Date.now()/864e5)%ks.length]],hk=Object.keys(mem).filter(k=>k[0]=='h'),ok=hk.filter(k=>mem[k].step>=1).length;
+if(c=='x')return `<h1>أحاديث مختارة</h1><a class="btn" href="#hadith">رجوع</a>${ks.map(k=>hcard('x',k,HD[k][2],`<small>${HD[k][0]}، رقم ${HD[k][1]}</small>`)).join('')}`;
+if(c=='b'||c=='m'){const B=HIDX[c];if(b===undefined)return `<h1>${HN[c]}</h1><a class="btn" href="#hadith">رجوع</a><div class="grid">${B.map(x=>`<a class="card" href="#hadith/${c}/${x[0]}"><b>${x[1]}</b><br><small>${x[2]} حديث</small></a>`).join('')}</div>`;
+const x=B.find(y=>y[0]==b);return `<h1>${x?x[1]:''}</h1><a class="btn" href="#hadith/${c}">كل الكتب</a><div id="hl">جارٍ التحميل…</div>`}
+return `<h1>الأحاديث</h1><div class="card"><small>حديث اليوم</small><p class="hd">${split(d[2]).join(' ')}</p><small>${d[0]}، رقم ${d[1]}</small></div>
+<div class="grid"><a class="card" href="#hadith/b"><b>صحيح البخاري</b><br>7589 حديثاً بالسند</a><a class="card" href="#hadith/m"><b>صحيح مسلم</b><br>7563 أحاديث بالسند</a><a class="card" href="#hadith/x"><b>أحاديث مختارة</b><br>${ks.length} حديثاً</a><a class="card" href="#memorize"><b>محفوظاتي</b><br>${ok} محفوظ من ${hk.length}</a></div>
+<input id="hq" placeholder="ابحث في الصحيحين ثم اضغط Enter" style="width:100%"><div id="hl"><p>اضغط «احفظ الحديث» على أي حديث لتبدأ المراجعة المتباعدة. بارك الله في حفظك.</p></div>`};
+async function hfill(){const[v,c,b]=location.hash.slice(1).split('/'),el=$('#hl');if(v!='hadith'||!el||!b)return;const x=HIDX[c].find(y=>y[0]==b);if(!x)return;const f=await chunk(c,x[3]);if($('#hl')==el)el.innerHTML=f[b].map(h=>hcard(c,h[0],h[1])).join('')}
+async function hsearch(q){const el=$('#hl'),w=nz(q.trim());if(w.length<3)return;const out=[];let n=0;for(const c of['b','m']){const files=Math.max(...HIDX[c].map(x=>x[3]))+1;for(let i=0;i<files;i++){el.textContent=`جارٍ البحث… ${++n} من ${HIDX.b.at(-1)[3]+HIDX.m.at(-1)[3]+2}`;const f=await chunk(c,i);for(const bk in f)NRM[c+i][bk].forEach((t,j)=>{if(out.length<40&&t.includes(w))out.push([c,f[bk][j]])})}}el.innerHTML=out.length?`<p>${out.length>=40?'أول 40 نتيجة':out.length+' نتيجة'}</p>`+out.map(x=>hcard(x[0],x[1][0],x[1][1])).join(''):'<p>لا نتائج. جرّب كلمة أخرى.</p>'}
+const MS=['بارك الله في حفظك','ما شاء الله، خطوة مباركة','من سلك طريقاً يلتمس فيه علماً سهّل الله له طريقاً إلى الجنة','ثبّتها الله في صدرك'];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hs],[data-hc],[data-reveal]');if(!b)return;e.stopPropagation();const d=b.dataset;
+if(d.reveal!==undefined)return b.classList.toggle('show');
+const[c,n]=(d.hs||d.hc).split('|');const t=find(c,n);
+if(d.hc!==undefined){navigator.clipboard?.writeText(`${t}\n(${HN[c]}، رقم ${n})`);return toast('تم النسخ')}
+const k=`h:${c}:${n}`;if(mem[k]){delete mem[k];delete hmem[k]}else{mem[k]={step:0,due:key()};hmem[k]=t;toast(MS[Math.floor(Math.random()*MS.length)])}
+set('mem',mem);set('hmem',hmem);b.classList.toggle('on',!!mem[k]);b.textContent=mem[k]?'في خطة الحفظ ✓':'احفظ الحديث'},true);
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='hq')hsearch(e.target.value)});
+// المراجعة والأوسمة
+memorize=(base=>()=>{const hk=Object.keys(mem).filter(k=>k[0]=='h'),sv={};hk.forEach(k=>{sv[k]=mem[k];delete mem[k]});const h=base();Object.assign(mem,sv);
+return h+`<h2>أحاديثي (${hk.length})</h2><p>اضغط على النص المموّه لتتحقق من حفظك، ثم قيّم نفسك.</p>`+(hk.map(k=>{const[,c,n]=k.split(':'),t=hmem[k]||'',[s,m]=split(t),due=mem[k].due<=key();return `<div class="card hc"><b>${HN[c]}، رقم ${n}</b> <small>${due?'مستحق اليوم':'المراجعة '+mem[k].due}</small><p class="hd"><span class="sn">${s}</span> <span class="blur" data-reveal>${m}</span></p><div class="row">${due?`<button class="btn on" data-ok="${k}">أتقنته</button>`:''}<button class="btn" data-del="${k}">حذف</button></div></div>`}).join('')||'<p>لم تضف أحاديث بعد، افتح قسم الأحاديث واضغط «احفظ الحديث».</p>')})(memorize);
+allBadges=(base=>()=>{const o=base(),n=Object.entries(mem).filter(x=>x[0][0]=='h'&&x[1].step>=1).length;[[1,'📜','أول حديث محفوظ'],[5,'🪔','خمسة أحاديث'],[10,'📚','عشرة أحاديث'],[40,'🌟','حافظ الأربعين'],[100,'🏛️','مئة حديث']].forEach(([g,i,t])=>o.push([i,t,`احفظ ${g} أحاديث وأتقنها بالمراجعة`,n,g]));return o})(allBadges);
+const r4=render;render=k=>{r4(k);hfill()};
+// المواقيت: تعديل المغرب والمدن
+for(const[k,v]of Object.entries({'السلط':[32.0392,35.7272],'مادبا':[31.7164,35.7939],'الكرك':[31.1853,35.7048],'المفرق':[32.3406,36.208],'جرش':[32.2747,35.8961],'عجلون':[32.3326,35.7517],'معان':[30.1962,35.7341],'الطفيلة':[30.8375,35.6044],'الرمثا':[32.5675,36.0067],'دمشق':[33.5138,36.2765],'بيروت':[33.8938,35.5018],'بغداد':[33.3152,44.3661],'الكويت':[29.3759,47.9774],'جدة':[21.4858,39.1925],'الدوحة':[25.2854,51.531],'دبي':[25.2048,55.2708],'اسطنبول':[41.0082,28.9784],'لندن':[51.5072,-0.1276],'نيويورك':[40.7128,-74.006]}))CITIES[k]=v;
+['Hani_Rifai_192kbps|هاني الرفاعي','Abdurrahmaan_As-Sudais_192kbps|عبدالرحمن السديس','Saood_ash-Shuraym_128kbps|سعود الشريم','Hudhaify_128kbps|علي الحذيفي','Abdullah_Basfar_192kbps|عبدالله بصفر','Abu_Bakr_Ash-Shaatree_128kbps|أبو بكر الشاطري','Mohammad_al_Tablaway_128kbps|محمد الطبلاوي','Muhammad_Ayyoub_128kbps|محمد أيوب','Ghamadi_40kbps|سعد الغامدي','Minshawy_Mujawwad_192kbps|المنشاوي (مجوّد)'].forEach(x=>{const[a,b]=x.split('|');if(!RECS.some(r=>r[0]==a))RECS.push([a,b])});
+onhashchange=render;render();

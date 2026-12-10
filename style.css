@@ -129,3 +129,12 @@ progress{-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;bo
 #theme3{border:0;background:none;padding:0;cursor:pointer}#theme3:active .tg2{transform:scale(.95)}#theme .tg2{margin:auto;width:68px}#theme small{margin-top:2px}
 body.reading #appbar{display:none}@media(min-width:900px){#appbar{display:none}}
 #toast{pointer-events:none}
+
+/* مفتاح الوضع: الشمس تتحول إلى قمر */
+.tg2 i{display:none}.tg2 b{display:grid;place-items:center;overflow:hidden;background:#ffe08a;box-shadow:0 0 12px #ffc94d,0 2px 6px #0004}
+.tg2 b em{grid-area:1/1;font-style:normal;font-size:17px;line-height:1;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.tg2 b em:first-child{transform:rotate(0) scale(1);opacity:1}.tg2 b em:last-child{transform:rotate(-140deg) scale(.1);opacity:0}
+.dark .tg2 b{background:#f6e8c3;box-shadow:0 0 10px #f6e8c366,0 2px 6px #0006}.dark .tg2 b em:first-child{transform:rotate(140deg) scale(.1);opacity:0}.dark .tg2 b em:last-child{transform:rotate(0) scale(1);opacity:1}
+.tg2 s{position:absolute;right:13px;top:10px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:11px 9px 0 0 #fff,-5px 14px 0 -.5px #fff,18px 1px 0 -.5px #fff;opacity:0;transition:opacity .5s}.dark .tg2 s{opacity:.9;animation:tw 2.2s ease-in-out infinite alternate}@keyframes tw{to{opacity:.35}}
+#theme .tg2{width:76px}.tg2{transition:background .5s,border-color .5s}
+#appbar strong{font-size:17px;letter-spacing:.2px}

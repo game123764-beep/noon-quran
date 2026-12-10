@@ -116,3 +116,16 @@ nav{background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20
 .badges .card{text-align:center;padding:12px 8px}.badges .locked{opacity:1;filter:none}.badges .locked i{filter:grayscale(1);opacity:.5}.badges .locked b{opacity:.9}.badges .card small{display:block;font-size:12px;opacity:.75;margin-top:4px}.badges .earned small{color:#b89245;opacity:1;font-weight:600}.badges .card b{display:block;font-size:14px;line-height:1.5;margin:6px 0}
 progress{-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;border:0;background:var(--line);overflow:hidden}progress::-webkit-progress-bar{background:var(--line);border-radius:8px}progress::-webkit-progress-value{background:#b89245;border-radius:8px;transition:width .5s}progress::-moz-progress-bar{background:#b89245;border-radius:8px}
 .bsum{display:flex;align-items:center;gap:10px}.bsum b{font-size:34px;line-height:1}.bsum span{flex:1}.bsum progress{flex:2}
+
+/* رجوع وشريط التطبيق ومفتاح الوضع */
+.back{display:inline-flex;align-items:center;gap:6px;position:sticky;top:0;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;margin:0 0 8px;color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 2px 8px #0000000d}.back span{font-size:18px;line-height:1}.back:active{transform:scale(.96)}
+#theme2{display:none!important}
+#appbar{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 14px;background:var(--bg);position:sticky;top:0;z-index:5}
+#appbar .ttl{display:flex;align-items:center;gap:8px}#appbar img{width:30px;height:30px;border-radius:9px}#appbar b{font-size:20px}#appbar small{opacity:.65;font-size:12px}
+.tg2{position:relative;display:block;width:76px;height:36px;border-radius:99px;background:linear-gradient(135deg,#fbeec9,#e9d49b);border:1px solid #b89245;box-shadow:inset 0 2px 5px #0002;transition:background .4s}
+.tg2 i{position:absolute;top:0;font-style:normal;font-size:17px;line-height:34px}.tg2 i:first-child{right:9px}.tg2 i:last-child{left:9px}
+.tg2 b{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;background:#003521;box-shadow:0 2px 6px #0005;transition:transform .45s cubic-bezier(.3,1.5,.5,1),background .4s}
+.dark .tg2{background:linear-gradient(135deg,#0b2a21,#15463a);border-color:#4b7a62}.dark .tg2 b{transform:translateX(-40px);background:#f6e8c3}
+#theme3{border:0;background:none;padding:0;cursor:pointer}#theme3:active .tg2{transform:scale(.95)}#theme .tg2{margin:auto;width:68px}#theme small{margin-top:2px}
+body.reading #appbar{display:none}@media(min-width:900px){#appbar{display:none}}
+#toast{pointer-events:none}

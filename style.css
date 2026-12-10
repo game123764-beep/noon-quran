@@ -80,3 +80,14 @@ body.reading main{height:calc(100dvh - 98px - env(safe-area-inset-bottom))}body.
 #set h3{margin:0 0 8px}#set .al,#modal .al{border-bottom:1px solid var(--line);padding:6px 0}#modal hr{border:0;border-top:1px solid var(--line)}.small{font-size:12px}input[type=range]{accent-color:#b89245;width:55%}
 #stopadhan{position:fixed;z-index:9;top:40px;inset-inline:0;margin:auto;width:fit-content;background:#003521;color:#f9e9c6;border:2px solid #b89245;border-radius:99px;padding:8px 20px;animation:in .3s}
 .focus .q{font-size:22px;max-height:34dvh;overflow:auto}
+.dark{--bg:#0b1d17;--card:#12302a;--line:#2b5645;--ink:#f6e8c3;color-scheme:dark}.dark body{background-image:radial-gradient(#16372d 1px,transparent 1px)}
+.dark .hero,.dark .times,.dark .bar,.dark nav,.dark .task.full,.dark .stats .hot,.dark #nextbar+*{background:#0d4733}.dark .btn.on{color:#0b1d17}.dark .card.earned{background:linear-gradient(#b8924544,var(--card))}.dark .ring b{background:#0d4733}.dark .tap{background:radial-gradient(#0d4733 62%,transparent 63%),conic-gradient(#b89245 calc(var(--p)*1%),#2b5645 0)}.dark .week span{background:#b89245}.dark .five .on,.dark nav a.on{background:#f6e8c3}.dark .leaf{box-shadow:0 10px 30px #0008}.dark input,.dark select{color:var(--ink)}.dark ::placeholder{color:#9bb5a5}
+#theme2{position:fixed;z-index:5;top:0;inset-inline-end:auto;left:4px;height:28px;border:0;background:none;color:#003521;font-size:18px}
+@media(min-width:900px){#theme2{display:none}}@media(max-width:899px){nav #theme{display:none}}
+.sheet-x{position:sticky;top:0;float:left;background:#003522;color:#f9e9c6;border:0;border-radius:50%;width:34px;height:34px;font-size:16px}.idx2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.idx2 .card{width:100%}
+.tt,.tt *{transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s!important}
+.col{display:flex;flex-direction:column;gap:8px}.fold{margin:10px 0}.fold summary,.card summary{cursor:pointer;font-weight:600}
+#act{min-height:46px;padding:3px}#act .taf{position:fixed;z-index:6;inset-inline:10px;bottom:130px;max-height:38dvh;overflow:auto;background:var(--card);border:2px solid #b89245;border-radius:18px;padding:12px;box-shadow:0 8px 30px #0006}
+.turn{min-height:46px}.reading .text{padding:0}.reading .leaf{padding:6px 14px}
+.hc,.badges .card,.idx a,.ayah{content-visibility:auto;contain-intrinsic-size:auto 110px}
+.dark #nextbar{background:#7a6128;color:#fff6dc}.dark #theme2{color:#f6e8c3}

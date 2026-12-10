@@ -91,3 +91,15 @@ body.reading main{height:calc(100dvh - 98px - env(safe-area-inset-bottom))}body.
 .turn{min-height:46px}.reading .text{padding:0}.reading .leaf{padding:6px 14px}
 .hc,.badges .card,.idx a,.ayah{content-visibility:auto;contain-intrinsic-size:auto 110px}
 .dark #nextbar{background:#7a6128;color:#fff6dc}.dark #theme2{color:#f6e8c3}
+/* مفتاح الوضع */
+.tgl{display:block;width:60px;height:28px;border-radius:99px;background:#d8c48f;border:1px solid #b89245;position:relative;transition:background .35s}.tgl b{position:absolute;top:1px;right:2px;width:24px;height:24px;border-radius:50%;background:#003521;display:grid;place-items:center;transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .35s}.tgl b:after{content:'☀️';font-size:14px}
+.dark .tgl{background:#2b5645}.dark .tgl b{transform:translateX(-31px);background:#f6e8c3}.dark .tgl b:after{content:'🌙'}
+#theme2{display:flex;align-items:center;height:28px;top:0;left:6px;padding:0}#theme{display:flex;flex-direction:column;align-items:center;gap:2px}#theme small{color:#f9e9c6;font-size:11px}
+/* الصلاة القادمة في الوضعين */
+html:not(.dark) .times{background:linear-gradient(135deg,#fffdf7,#f3e7c6);color:#003522;box-shadow:0 8px 22px #b8924333}html:not(.dark) .five .on{background:#003522;color:#f9e9c6}html:not(.dark) #count{color:#8a6d2f}.times .btn{color:inherit;border-color:#b89245;background:transparent}.times{transition:background .4s}
+.dark .times{background:linear-gradient(135deg,#0d4733,#0b3a2a)}.dark .five .on{background:#f6e8c3;color:#0b1d17}.five div{transition:background .3s}.five .on{box-shadow:0 4px 10px #0003}
+/* تفاعل */
+.btn,.tap,a.card,button.card{position:relative;overflow:hidden}.rp{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#b8924580;animation:rp .6s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(22);opacity:0}}
+.greet{margin:0 0 6px;opacity:.9}.chal{display:flex;gap:10px;align-items:center;margin:10px 0;border:1px dashed #b89245}.chal span{flex:1}.chal i{font-style:normal;font-size:12px;border:1px solid #b89245;border-radius:99px;padding:0 10px}.chal.full{background:linear-gradient(#b8924533,var(--card));border-style:solid}.chal.full i{background:#b89245;color:#003521}
+.qibla{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.dial{width:64px;height:64px;border-radius:50%;border:2px solid #b89245;display:grid;place-items:center}.dial i{font-style:normal;font-size:26px;color:#b89245;transition:transform .3s}
+#nextbar{padding-left:72px;padding-right:8px;font-size:12px}@media(min-width:900px){#nextbar{padding-left:8px}}

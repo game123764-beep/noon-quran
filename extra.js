@@ -66,3 +66,5 @@ $("#tsm")?.remove();if(pg=="p"&&hide){requestAnimationFrame(()=>{wrapWords();if(
 ind.style.transition="none";moveInd();ind.offsetWidth;ind.style.transition=""};
 onhashchange=render;render(true);
 })();
+(()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,550-(performance.now()-t0))))})();
+document.querySelector("nav .brand")?.remove();

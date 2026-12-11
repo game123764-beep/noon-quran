@@ -48,10 +48,21 @@ let tab="r",last=location.hash;
 const base=render;render=soft=>{const moved=last!=location.hash;last=location.hash;if(moved){$("#modal")?.remove();stopQ()}base(soft);const page=location.hash.slice(1).split("/")[0];
 if(page=="more"){const t=app.querySelector('.tiles [data-do="install"]');t&&t.parentNode.append(t)}
 if(page=="sunnah"){const hs=[...app.querySelectorAll("h2")].filter(h=>h.nextElementSibling?.querySelector(".srow"));if(hs.length){const keys=hs.map(h=>Object.keys(GN).find(k=>GN[k]==h.textContent));if(!keys.includes(tab))tab=keys[0];
-hs[0].insertAdjacentHTML("beforebegin",`<div class="chips">${keys.map(k=>`<button data-tab="${k}" class="${k==tab?"on":""}">${GN[k]}</button>`).join("")}</div>`);
+hs[0].insertAdjacentHTML("beforebegin",`<div class="chips">${keys.map(k=>`<button data-stab="${k}" class="${k==tab?"on":""}">${GN[k]}</button>`).join("")}</div>`);
 hs.forEach((h,n)=>{h.hidden=true;h.nextElementSibling.hidden=keys[n]!=tab})}}
 if(moved){scrollTo(0,0);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)app.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}
 beat()};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){tab=t.dataset.tab;render(true)}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-stab]");if(t){tab=t.dataset.stab;render(true)}});
+/* صلواتي: سنن الصلاة فقط */
+const pr=prayers;prayers=()=>{const keep=sns.sel;sns.sel=keep.filter(id=>SN.find(x=>x[0]==id)?.[2]=="r");try{return pr()}finally{sns.sel=keep}};
+/* تسميع: إخفاء سطراً سطراً (أو الآية إن كانت أقصر من السطر) */
+function wrapWords(){const q=$(".q.text");if(!q||q.dataset.w)return;q.dataset.w=1;q.querySelectorAll(".v").forEach(v=>{const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})})}
+const unit=w=>[...w.closest(".v").querySelectorAll(".w")].filter(x=>Math.abs(x.offsetTop-w.offsetTop)<6);
+document.addEventListener("click",e=>{const w=e.target.closest(".w");if(!w||!hide)return;e.stopImmediatePropagation();e.preventDefault();const u=unit(w),on=w.classList.contains("h");u.forEach(x=>x.classList.toggle("h",!on))},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tsm]");if(!b)return;const ws=[...document.querySelectorAll(".w")];if(b.dataset.tsm=="all")return ws.forEach(x=>x.classList.add("h"));const f=ws.find(x=>x.classList.contains("h"));f&&unit(f).forEach(x=>x.classList.remove("h"))});
+const r3=render;render=s=>{r3(s);const pg=location.hash.slice(1).split("/")[0];
+if(pg=="sunnah"&&snEdit){const b=app.querySelector("[data-snedit]");b&&(b.classList.add("fab"),b.textContent="تم ✓")}
+$("#tsm")?.remove();if(pg=="p"&&hide){requestAnimationFrame(()=>{wrapWords();if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><button data-tsm="next">كشف السطر التالي</button><button data-tsm="all">إخفاء الكل</button></div>')})}
+ind.style.transition="none";moveInd();ind.offsetWidth;ind.style.transition=""};
 onhashchange=render;render(true);
 })();

@@ -48,3 +48,12 @@ button,.btn,a.btn,.card{transition:transform .15s,background .25s,box-shadow .25
 #tsm{animation:up .35s cubic-bezier(.2,.8,.2,1)}
 .sheet,#modal>*{animation:up .32s cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){}
+
+/* المصحف: لا انتقال يزحزح الصفحة أو الشريط */
+.reading #app.enter>*{animation:none!important}body.reading{overflow:hidden;height:100dvh}
+nav{position:fixed;bottom:0;z-index:50}
+/* الأوسمة */
+button[data-badge]{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .2s,box-shadow .25s}button[data-badge]:nth-child(2n){animation-delay:.05s}button[data-badge]:nth-child(3n){animation-delay:.1s}button[data-badge]:nth-child(4n){animation-delay:.15s}button[data-badge]:hover{transform:translateY(-3px)}button[data-badge]:active{transform:scale(.94)}
+button[data-badge].earned{box-shadow:0 6px 18px #b8924540}button[data-badge].earned i{display:inline-block;animation:shine 3.2s ease-in-out infinite}button[data-badge].locked{opacity:.75}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}@keyframes shine{50%{transform:scale(1.12) rotate(-6deg)}}
+progress{transition:all .5s}

@@ -72,6 +72,6 @@ document.querySelector("nav .brand")?.remove();
 if(!on){delete app.dataset.hs;$("#tsm")?.remove();return}
 const fresh=!app.dataset.hs;app.dataset.hs=1;wrapWords();if(fresh)app.querySelectorAll(".w").forEach(w=>w.classList.add("h"));
 if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><button data-tsm="next">كشف السطر التالي</button><button data-tsm="all">إخفاء الكل</button></div>')};
-new MutationObserver(()=>{t||(t=requestAnimationFrame(sync))}).observe(app,{childList:true,attributes:true,attributeFilter:["class"]});sync()})();
+new MutationObserver(()=>{t||(t=requestAnimationFrame(sync))}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});sync();setInterval(sync,600);document.fonts?.ready.then(sync)})();
 
 (()=>{let d=0;for(const k of Object.keys(mem))if(/^h:(undefined|null)/.test(k)||/^h:[^:]*:(undefined|null)$/.test(k)){delete mem[k];delete hmem[k];d=1}if(d){set("mem",mem);set("hmem",hmem)}})();

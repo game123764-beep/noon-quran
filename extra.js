@@ -41,7 +41,7 @@ card=()=>{const[i,at]=span();return`<section class="times" data-i="${i}"><small>
 let noted="";
 function beat(){const[i,at,prev]=span(),bar=$("#nextbar"),box=$(".times"),txt=`🕌 ${P[i]} ${hm(at)}، بعد ${left(at)}`;if(bar&&bar.textContent!=txt)bar.textContent=txt;
 if(box){if(box.dataset.i!=i)return render(true);$("#cd").textContent=remain(at);$("#cdp").value=(Date.now()-prev)/(at-prev)}
-const tag=key(at)+i;if(notify&&window.Notification?.permission=="granted"&&noted!=tag){noted=tag;navigator.serviceWorker?.ready.then(r=>r.showNotification("الأذان القادم: "+P[i],{body:`الساعة ${hm(at)} | ${loc.name}`,tag:"next-adhan",silent:true,icon:"icon-192.png",dir:"rtl"}))}}
+const tag=key(at)+i+"-"+Math.ceil((at-Date.now())/6e4);if(notify&&window.Notification?.permission=="granted"&&noted!=tag){noted=tag;navigator.serviceWorker?.ready.then(r=>r.showNotification(`${P[i]} بعد ${left(at)}`,{body:`الأذان الساعة ${hm(at)} | ${loc.name}`,tag:"next-adhan",silent:true,icon:"icon-192.png",dir:"rtl"}))}}
 setInterval(beat,1000);document.addEventListener("visibilitychange",()=>document.hidden||beat());
 
 let tab="r",last=location.hash;
@@ -56,7 +56,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-stab]");if
 /* صلواتي: سنن الصلاة فقط */
 const pr=prayers;prayers=()=>{const keep=sns.sel;sns.sel=keep.filter(id=>SN.find(x=>x[0]==id)?.[2]=="r");try{return pr()}finally{sns.sel=keep}};
 /* تسميع: إخفاء سطراً سطراً (أو الآية إن كانت أقصر من السطر) */
-function wrapWords(){const q=$(".q.text");if(!q||q.dataset.w)return;q.dataset.w=1;q.querySelectorAll(".v").forEach(v=>{const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})})}
+function wrapWords(){const q=$(".q.text");if(!q||q.dataset.w)return;q.dataset.w=1;q.querySelectorAll(".v").forEach(v=>{const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})});let y=-9,id;q.querySelectorAll(".w").forEach(w=>{const k=w.closest(".v").dataset.k;if(k!=id||Math.abs(w.offsetTop-y)>6){w.classList.add("hint");id=k;y=w.offsetTop}})}
 const unit=w=>[...w.closest(".v").querySelectorAll(".w")].filter(x=>Math.abs(x.offsetTop-w.offsetTop)<6);
 document.addEventListener("click",e=>{const w=e.target.closest(".w");if(!w||!hide)return;e.stopImmediatePropagation();e.preventDefault();const u=unit(w),on=w.classList.contains("h");u.forEach(x=>x.classList.toggle("h",!on))},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tsm]");if(!b)return;const ws=[...document.querySelectorAll(".w")];if(b.dataset.tsm=="all")return ws.forEach(x=>x.classList.add("h"));const f=ws.find(x=>x.classList.contains("h"));f&&unit(f).forEach(x=>x.classList.remove("h"))});
@@ -66,5 +66,5 @@ $("#tsm")?.remove();if(pg=="p"&&hide){requestAnimationFrame(()=>{wrapWords();if(
 ind.style.transition="none";moveInd();ind.offsetWidth;ind.style.transition=""};
 onhashchange=render;render(true);
 })();
-(()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,550-(performance.now()-t0))))})();
+(()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,1000-(performance.now()-t0))))})();
 document.querySelector("nav .brand")?.remove();

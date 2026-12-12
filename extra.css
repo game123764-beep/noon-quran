@@ -21,3 +21,17 @@ nav{transform:translate3d(0,0,0);will-change:transform}nav a{display:flex!import
 #splash b{animation:logo2 .7s .15s cubic-bezier(.2,.8,.2,1) both!important}
 #splash i{width:110px!important;height:3px!important;animation:load2 1s ease-out both!important;transform-origin:right}
 @keyframes logo2{from{opacity:0;transform:translateY(14px) scale(.92)}}@keyframes load2{from{transform:scaleX(0)}}
+/* تسميع بلا بلور */
+.w.h,.hide .w.h{filter:none!important;opacity:1;color:transparent!important;background:#b8924530;box-shadow:inset 0 -2px 0 #b89245aa;border-radius:6px}
+.w.h.hint{color:inherit!important;opacity:.4}.w:not(.h){animation:rev .35s ease-out}@keyframes rev{from{background:#b8924555}}
+/* شريط الأقسام ثابت بلا سكرول */
+@media(max-width:899px){nav{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;left:0!important;right:0!important;bottom:0!important;overflow:hidden!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+nav a{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s,transform .2s}nav a.on{opacity:1}nav a i{transition:transform .35s cubic-bezier(.3,.9,.3,1)}}
+html,body{overscroll-behavior-y:none}
+/* شاشة التحميل */
+#splash{background:radial-gradient(circle at 50% 42%,#0a5a3d,#003521 70%)!important}
+#splash img{animation:logo3 .9s cubic-bezier(.2,.8,.2,1) both,pulse 2.4s 1s ease-in-out infinite!important}
+@keyframes logo3{0%{opacity:0;transform:scale(.7);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 50px #f9e9c655}}
+#splash b{letter-spacing:.5px;animation:logo2 .8s .35s cubic-bezier(.2,.8,.2,1) both!important}
+#splash i{background:linear-gradient(90deg,#b89245,#f9e9c6,#b89245)!important;animation:load2 1.2s .2s cubic-bezier(.4,0,.2,1) both!important}
+@media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash i{animation:none!important}}

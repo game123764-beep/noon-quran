@@ -62,7 +62,7 @@ document.addEventListener("click",e=>{if(!hide)return;const v=e.target.closest("
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tsm]");if(!b)return;const ws=[...document.querySelectorAll(".w")];if(b.dataset.tsm=="all")return ws.forEach(x=>x.classList.add("h"));const f=ws.find(x=>x.classList.contains("h"));f&&unit(f).forEach(x=>x.classList.remove("h"))});
 const r3=render;render=s=>{r3(s);const pg=location.hash.slice(1).split("/")[0];
 if(pg=="sunnah"&&snEdit){const b=app.querySelector("[data-snedit]");b&&(b.classList.add("fab"),b.textContent="تم ✓")}
-ind.style.transition="none";moveInd();ind.offsetWidth;ind.style.transition=""};
+ind.style.setProperty("transition","none","important");moveInd();ind.offsetWidth;ind.style.removeProperty("transition")};
 onhashchange=render;render(true);
 })();
 (()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,1000-(performance.now()-t0))))})();
@@ -73,3 +73,5 @@ if(!on){delete app.dataset.hs;$("#tsm")?.remove();return}
 const fresh=!app.dataset.hs;app.dataset.hs=1;wrapWords();if(fresh)app.querySelectorAll(".w").forEach(w=>w.classList.add("h"));
 if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><button data-tsm="next">كشف السطر التالي</button><button data-tsm="all">إخفاء الكل</button></div>')};
 new MutationObserver(()=>{t||(t=requestAnimationFrame(sync))}).observe(app,{childList:true,attributes:true,attributeFilter:["class"]});sync()})();
+
+(()=>{let d=0;for(const k of Object.keys(mem))if(/^h:(undefined|null)/.test(k)||/^h:[^:]*:(undefined|null)$/.test(k)){delete mem[k];delete hmem[k];d=1}if(d){set("mem",mem);set("hmem",hmem)}})();

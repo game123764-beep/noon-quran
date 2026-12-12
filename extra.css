@@ -57,3 +57,14 @@ button[data-badge]{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;transition
 button[data-badge].earned{box-shadow:0 6px 18px #b8924540}button[data-badge].earned i{display:inline-block;animation:shine 3.2s ease-in-out infinite}button[data-badge].locked{opacity:.75}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}@keyframes shine{50%{transform:scale(1.12) rotate(-6deg)}}
 progress{transition:all .5s}
+
+body{min-height:100dvh}
+.bsum{background:linear-gradient(135deg,#003522,#0b5a3c)!important;color:#f9e9c6!important;border-radius:22px;box-shadow:0 10px 28px #00352255;animation:pop .5s both}.bsum b{font-size:40px}
+.tabs2{overflow-x:auto;scrollbar-width:none;gap:8px;padding:4px 2px;flex-wrap:nowrap}.tabs2 .btn{flex:none;border-radius:99px;transition:all .25s}.tabs2 .btn.on{transform:scale(1.05);box-shadow:0 4px 12px #0003}
+button[data-badge]{border-radius:20px!important;position:relative;overflow:hidden}
+button[data-badge].earned{background:linear-gradient(160deg,#fff7df,#f1d99a)!important;border:1px solid #b89245!important}
+button[data-badge].earned:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-120%);animation:sheen 4s 1s infinite}
+button[data-badge].locked i{filter:grayscale(1);opacity:.55}button[data-badge] i{font-size:34px;font-style:normal}
+button[data-badge] progress{width:100%;height:6px;border-radius:9px;accent-color:#b89245}
+@keyframes sheen{to{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){button[data-badge].earned:after{animation:none}}

@@ -50,7 +50,7 @@ button,.btn,a.btn,.card{transition:transform .15s,background .25s,box-shadow .25
 @media(prefers-reduced-motion:reduce){}
 
 /* المصحف: لا انتقال يزحزح الصفحة أو الشريط */
-.reading #app.enter>*{animation:none!important}body.reading{overflow:hidden;height:100dvh}
+.reading #app.enter>*{animation:none!important}
 nav{position:fixed;bottom:0;z-index:50}
 /* الأوسمة */
 button[data-badge]{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;transition:transform .2s,box-shadow .25s}button[data-badge]:nth-child(2n){animation-delay:.05s}button[data-badge]:nth-child(3n){animation-delay:.1s}button[data-badge]:nth-child(4n){animation-delay:.15s}button[data-badge]:hover{transform:translateY(-3px)}button[data-badge]:active{transform:scale(.94)}
@@ -58,7 +58,7 @@ button[data-badge].earned{box-shadow:0 6px 18px #b8924540}button[data-badge].ear
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}@keyframes shine{50%{transform:scale(1.12) rotate(-6deg)}}
 progress{transition:all .5s}
 
-body{min-height:100dvh}
+
 .bsum{background:linear-gradient(135deg,#003522,#0b5a3c)!important;color:#f9e9c6!important;border-radius:22px;box-shadow:0 10px 28px #00352255;animation:pop .5s both}.bsum b{font-size:40px}
 .tabs2{overflow-x:auto;scrollbar-width:none;gap:8px;padding:4px 2px;flex-wrap:nowrap}.tabs2 .btn{flex:none;border-radius:99px;transition:all .25s}.tabs2 .btn.on{transform:scale(1.05);box-shadow:0 4px 12px #0003}
 button[data-badge]{border-radius:20px!important;position:relative;overflow:hidden}
@@ -68,3 +68,16 @@ button[data-badge].locked i{filter:grayscale(1);opacity:.55}button[data-badge] i
 button[data-badge] progress{width:100%;height:6px;border-radius:9px;accent-color:#b89245}
 @keyframes sheen{to{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){button[data-badge].earned:after{animation:none}}
+
+/* مؤشر القائمة: الارتفاع ثابت بالـCSS فلا يهبط أبداً */
+#navind{top:5px!important;bottom:calc(5px + env(safe-area-inset-bottom))!important;height:auto!important;transition:transform .42s cubic-bezier(.3,.9,.3,1),width .3s!important}
+nav a{position:relative;z-index:1;transition:transform .2s,color .3s,opacity .3s}nav a:active{transform:scale(.9)}nav a.on i{transform:translateY(-1px) scale(1.15)!important}nav a:not(.on) i{opacity:.75;transition:opacity .3s,transform .3s}
+/* الأوسمة: نهاري وليلي */
+button[data-badge]{color:var(--ink)}
+button[data-badge].earned{color:#3a2a00}
+button[data-badge].locked{background:var(--card)!important;border:1px solid var(--line)!important}
+.dark button[data-badge].earned{background:linear-gradient(160deg,#2f4f3d,#4a5a2a)!important;border-color:#b89245!important;color:#f9e9c6;box-shadow:0 6px 18px #0006}
+.dark button[data-badge].earned:after{background:linear-gradient(110deg,transparent 40%,#f9e9c633 50%,transparent 60%)}
+.dark .bsum{background:linear-gradient(135deg,#0d4733,#12302a)!important;box-shadow:0 10px 28px #0008}
+.dark .tabs2 .btn{background:var(--card);color:var(--ink);border:1px solid var(--line)}.dark .tabs2 .btn.on{background:#b89245;color:#0b1d17}
+.dark progress{accent-color:#d9b765}

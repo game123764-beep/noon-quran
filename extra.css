@@ -41,10 +41,10 @@ button,.btn,a.btn,.card{transition:transform .15s,background .25s,box-shadow .25
 @media(prefers-reduced-motion:reduce){#app.enter>*{animation:none}}
 
 /* سلاسة */
-*{-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
 .leaf,.card,section{transition:box-shadow .3s,transform .3s,background .3s}
 .hide .w.h{transition:filter .35s cubic-bezier(.3,.9,.3,1)}
 .w:not(.h){animation:unb .4s ease-out}@keyframes unb{from{filter:blur(8px)}}
 #tsm{animation:up .35s cubic-bezier(.2,.8,.2,1)}
 .sheet,#modal>*{animation:up .32s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){}

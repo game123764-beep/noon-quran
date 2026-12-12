@@ -56,7 +56,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-stab]");if
 /* صلواتي: سنن الصلاة فقط */
 const pr=prayers;prayers=()=>{const keep=sns.sel;sns.sel=keep.filter(id=>SN.find(x=>x[0]==id)?.[2]=="r");try{return pr()}finally{sns.sel=keep}};
 /* تسميع: إخفاء سطراً سطراً (أو الآية إن كانت أقصر من السطر) */
-function wrapWords(){const q=app.querySelector(".leaf .text")||app.querySelector(".leaf");if(!q||q.dataset.w)return;q.dataset.w=1;q.querySelectorAll(".v").forEach(v=>{const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})});}
+function wrapWords(){app.querySelectorAll(".v:not([data-wd])").forEach(v=>{v.dataset.wd=1;const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})})}
 const unit=w=>[...w.closest(".v").querySelectorAll(".w")].filter(x=>Math.abs(x.offsetTop-w.offsetTop)<6);
 document.addEventListener("click",e=>{const w=e.target.closest(".w");if(!w||!hide)return;e.stopImmediatePropagation();e.preventDefault();const u=unit(w),on=w.classList.contains("h");u.forEach(x=>x.classList.toggle("h",!on))},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tsm]");if(!b)return;const ws=[...document.querySelectorAll(".w")];if(b.dataset.tsm=="all")return ws.forEach(x=>x.classList.add("h"));const f=ws.find(x=>x.classList.contains("h"));f&&unit(f).forEach(x=>x.classList.remove("h"))});
@@ -68,9 +68,8 @@ onhashchange=render;render(true);
 (()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,1000-(performance.now()-t0))))})();
 document.querySelector("nav .brand")?.remove();
 
-(()=>{let t;const sync=()=>{t=0;const q=app.querySelector(".leaf .text")||app.querySelector(".leaf"),on=app.classList.contains("hide");
-if(!q){$("#tsm")?.remove();return}
-if(on){wrapWords();if(!q.dataset.hs){q.dataset.hs=1;q.querySelectorAll(".w").forEach(w=>w.classList.add("h"))}
-if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><button data-tsm="next">كشف السطر التالي</button><button data-tsm="all">إخفاء الكل</button></div>')}
-else{delete q.dataset.hs;$("#tsm")?.remove()}};
+(()=>{let t;const sync=()=>{t=0;const on=app.classList.contains("hide")&&app.querySelector(".v");
+if(!on){delete app.dataset.hs;$("#tsm")?.remove();return}
+const fresh=!app.dataset.hs;app.dataset.hs=1;wrapWords();if(fresh)app.querySelectorAll(".w").forEach(w=>w.classList.add("h"));
+if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><button data-tsm="next">كشف السطر التالي</button><button data-tsm="all">إخفاء الكل</button></div>')};
 new MutationObserver(()=>{t||(t=requestAnimationFrame(sync))}).observe(app,{childList:true,attributes:true,attributeFilter:["class"]});sync()})();

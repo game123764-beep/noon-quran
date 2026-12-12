@@ -21,7 +21,7 @@ nav{transform:translate3d(0,0,0);will-change:transform}nav a{display:flex!import
 #splash i{width:110px!important;height:3px!important;animation:load2 1s ease-out both!important;transform-origin:right}
 @keyframes logo2{from{opacity:0;transform:translateY(14px) scale(.92)}}@keyframes load2{from{transform:scaleX(0)}}
 /* تسميع: بلور على كل الكلام، ويُكشف سطراً سطراً */
-.hide .leaf[data-x],.hide .v{filter:blur(8px)}.hide .text[data-w] .v,.hide .leaf[data-w] .v,.hide [data-w] .v{filter:none!important}
+.hide .leaf[data-x],.hide .v{filter:blur(8px)}.hide .v[data-wd],.hide .v[data-wd].show{filter:none!important}
 .w{transition:filter .3s,opacity .3s}.hide .w.h{filter:blur(8px);cursor:pointer}.w:not(.h){filter:none}
 /* شريط الأقسام ثابت بلا سكرول */
 @media(max-width:899px){nav{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;left:0!important;right:0!important;bottom:0!important;overflow:hidden!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -39,3 +39,12 @@ html,body{overscroll-behavior-y:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 button,.btn,a.btn,.card{transition:transform .15s,background .25s,box-shadow .25s}button:active,.btn:active{transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){#app.enter>*{animation:none}}
+
+/* سلاسة */
+*{-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+.leaf,.card,section{transition:box-shadow .3s,transform .3s,background .3s}
+.hide .w.h{transition:filter .35s cubic-bezier(.3,.9,.3,1)}
+.w:not(.h){animation:unb .4s ease-out}@keyframes unb{from{filter:blur(8px)}}
+#tsm{animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.sheet,#modal>*{animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

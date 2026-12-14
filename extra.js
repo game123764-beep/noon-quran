@@ -92,11 +92,16 @@ if(opt.rec=="mulla2"){opt.rec="mulla";set("opt",opt)}
 ADH.n=["أحمد النفيس","https://cdn.aladhan.com/audio/adhans/a1.mp3"];
 {const p0=play,U=n=>`https://media.way2quran.com/muhammad-ali-al-mulla/hafs-an-asim/${n}.mp3`,L=t=>t.replace(/[^\u0621-\u064A]/g,"").length;let MTF=null,endAt=0,startAt=0,warned=0;
 fetch("mulla_timings.json").then(r=>r.ok?r.json():null).then(j=>{MTF=j}).catch(()=>{});
+let MWF=null;
+fetch("mulla_word_timings.json").then(r=>r.ok?r.json():null).then(j=>{MWF=j}).catch(()=>{});
+const syncMullaWord=()=>{if(opt.rec!=="mulla"||!cur||!MWF)return;window.wrapWords?.();const [ss,aa]=cur.split(":").map(Number),row=MWF?.[ss]?.[aa-1];if(!Array.isArray(row))return;const v=document.querySelector(`.v[data-k="${cur}"]`);if(!v)return;const ws=[...v.querySelectorAll(".w")];if(ws.length!==row.length)return;let active=-1,t=audio.currentTime;for(let i=0;i<row.length;i++){const x=row[i];if(Array.isArray(x)&&t>=x[0]&&t<x[1]){active=i;break}}ws.forEach((w,i)=>w.classList.toggle("playing-word",i===active))};
+audio.addEventListener("timeupdate",syncMullaWord);
+audio.addEventListener("pause",()=>document.querySelectorAll(".w.playing-word").forEach(w=>w.classList.remove("playing-word")));
 const good=(s,T)=>Array.isArray(T)&&T.length==Q[s-1][1].length+1&&T.every((x,i)=>typeof x=="number"&&(i==0||x>T[i-1]));
 const prop=(s,dur)=>{const l=Q[s-1][1].map(L);if(s!=1&&s!=9)l[0]+=L(String(BAS()));const T=l.reduce((x,y)=>x+y,0);let c=0;return[0,...l.map(x=>(c+=x)/T*dur)]};
-const times_=s=>{const T=MTF&&MTF[s];if(good(s,T))return T;if(!warned&&audio.duration){warned=1;toast("تقسيم آيات الملا لهذه السورة تقريبي")}return audio.duration?prop(s,audio.duration):null};
+const times_=s=>{const T=MTF&&MTF[s];if(good(s,T))return T;if(!warned){warned=1;toast("لا تتوفر مزامنة موثوقة لهذه السورة. حدّث ملفات توقيت الملا.")}return null};
 play=function(t){if(opt.rec!="mulla"){endAt=0;return p0(t)}
-try{const[e,a]=t.split(":").map(Number),go=()=>{const T=times_(e);cur=t;left=+opt.rep;endAt=T&&a<Q[e-1][1].length?T[a]:0;startAt=T?Math.max(0,T[a-1]-.04):0;audio.currentTime=startAt;audio.play().catch(()=>{});mark()};
+try{const[e,a]=t.split(":").map(Number),go=()=>{const T=times_(e);if(!T||!Number.isFinite(T[a])||!Number.isFinite(T[a-1])){audio.pause();return}cur=t;left=+opt.rep;endAt=T[a];startAt=Math.max(0,T[a-1]-.04);audio.currentTime=startAt;audio.play().catch(()=>{});mark()};
 $("#player").hidden=false;$("#now").textContent=`${Q[e-1][0]}، الآية ${a}`;$("#pp").textContent="إيقاف مؤقت";
 if(audio.src!=U(e)){audio.src=U(e);audio.addEventListener("loadedmetadata",go,{once:true})}else go()}catch(err){return p0(t)}};
 setInterval(()=>{if(opt.rec=="mulla"&&endAt&&!audio.paused&&audio.currentTime>=endAt){if(left>1){left--;audio.currentTime=startAt;return}endAt=0;audio.dispatchEvent(new Event("ended"))}},50)}

@@ -89,3 +89,24 @@ button[data-badge].locked{background:var(--card)!important;border:1px solid var(
 #modal h3{margin:16px 2px 4px;font-size:15px;opacity:.7}#modal .hint{opacity:.7;margin:4px 0 8px}
 .tabs2{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:10px}
 .card.focus{animation:pop .4s both;text-align:center}.tap{transition:transform .15s,box-shadow .3s}.tap:active{transform:scale(.93)}
+
+/* المصحف: نوافذ سفلية مرتبة */
+#app{overflow-x:clip}
+.sheet{bottom:calc(76px + env(safe-area-inset-bottom))!important;max-height:56dvh!important;padding:12px 14px!important;text-align:start!important;border-width:1px!important;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}}
+.sheet h3{margin:0 0 8px;font-size:15px;opacity:.75}
+#set .al,#hfs .btn{margin:5px 0}#set .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#set .row .btn:last-child{grid-column:1/-1}#hfs .col{display:grid;gap:8px}
+#tafs{line-height:2}#tafs p{margin:.6em 0}
+body:has(.sheet:not([hidden]):not(#how)) #tsm{display:none}
+body:has(.sheet:not([hidden]):not(#how))::after{content:"";position:fixed;inset:0;z-index:5;background:#0003;animation:in .25s;pointer-events:none}
+#tsm{bottom:calc(150px + env(safe-area-inset-bottom))!important;justify-content:flex-start;padding:0 14px}#tsm button{padding:8px 14px;font-size:13px;opacity:.92}
+/* الأذكار */
+.achips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;position:sticky;top:0;z-index:5;padding:8px 2px;margin:0 0 8px;background:var(--bg);scrollbar-width:none}.achips::-webkit-scrollbar{display:none}.achips .btn{flex:none;border-radius:99px;padding:9px 16px;transition:background .25s,color .25s,transform .2s}.achips .btn.on{transform:scale(1.04)}
+.card.focus{padding:16px 14px 20px;border-radius:26px}.focus .q{font-size:22px;line-height:2.1;max-height:34dvh;overflow:auto;margin:6px 0 10px}.focus>small:first-child{opacity:.65}
+.focus .tap b{font-size:34px}.focus .tap{transition:transform .15s,box-shadow .3s}.focus .tap:active{transform:scale(.94)}
+.alist{padding:10px 14px}.alist summary{cursor:pointer;font-weight:700;padding:4px 0}.alist[open] summary{margin-bottom:8px}
+/* نافذة الأذان */
+#modal>div{max-height:86dvh;overflow:auto;width:min(94vw,520px);border-radius:24px}
+#modal details.sec{border:1px solid var(--line);border-radius:16px;margin:8px 0;padding:4px 12px;background:var(--card);text-align:start}
+#modal details.sec>summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;display:flex;justify-content:space-between}#modal details.sec>summary::after{content:"▾";transition:transform .25s}#modal details.sec[open]>summary::after{transform:rotate(180deg)}
+#modal details.sec .al{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:10px 0}#modal details.sec .row{padding:8px 0}

@@ -128,3 +128,6 @@ html:has(#modal),body:has(#modal){overflow:hidden!important;overscroll-behavior:
 #set:not([hidden])>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}#set:not([hidden])>:nth-child(3){animation-delay:.05s}#set:not([hidden])>:nth-child(4){animation-delay:.1s}#set:not([hidden])>:nth-child(5){animation-delay:.15s}#set:not([hidden])>:nth-child(n+6){animation-delay:.2s}
 .dark #set .al::before{background:#0b1d17}
 #cres .small{opacity:.7;padding:2px 4px}#cres{max-height:34dvh;overflow:auto}
+
+.dhikr.dlink{display:block;text-align:center;text-decoration:none;color:inherit;padding:16px}.dhikr.dlink .q{font-size:22px;font-weight:700}.dhikr.dlink small{opacity:.65}
+.card [data-dh].btn{display:block;width:100%;margin-top:8px}a.dlink{color:inherit;text-decoration:underline dotted;text-underline-offset:6px}

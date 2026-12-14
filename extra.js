@@ -49,7 +49,7 @@ const left=at=>{const m=Math.ceil((at-Date.now())/6e4),h=Math.floor(m/60);return
 card=()=>{const[i,at]=span();return`<section class="times" data-i="${i}"><small>الصلاة القادمة</small><div class="row"><h2>${P[i]} ${hm(at)}</h2><b id="cd" dir="ltr">${remain(at)}</b></div><progress id="cdp" max="1" value="0"></progress><div class="five">${times().map((t,k)=>`<div class="${k==i?"on":""}"><small>${P[k]}</small><b>${hm(t)}</b></div>`).join("")}</div><span>📍 ${loc.name}</span></section>`};
 let noted="";
 function beat(){const[i,at,prev]=span(),bar=$("#nextbar"),box=$(".times"),txt=`🕌 ${P[i]} ${hm(at)}، بعد ${left(at)}`;if(bar&&bar.textContent!=txt)bar.textContent=txt;
-if(box){if(box.dataset.i!=i)return render(true);$("#cd").textContent=remain(at);$("#cdp").value=(Date.now()-prev)/(at-prev)}
+if(box){if(box.dataset.i!=i){if(!window.__inb){window.__inb=1;try{render(true)}finally{window.__inb=0}}return}$("#cd").textContent=remain(at);$("#cdp").value=(Date.now()-prev)/(at-prev)}
 const tag=key(at)+i+"-"+Math.ceil((at-Date.now())/6e4);if(notify&&window.Notification?.permission=="granted"&&noted!=tag){noted=tag;navigator.serviceWorker?.ready.then(r=>r.showNotification(`${P[i]} بعد ${left(at)}`,{body:`الأذان الساعة ${hm(at)} | ${loc.name}`,tag:"next-adhan",silent:true,icon:"icon-192.png",dir:"rtl"}))}}
 setInterval(beat,1000);document.addEventListener("visibilitychange",()=>document.hidden||beat());
 
@@ -66,7 +66,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-stab]");if
 const pr=prayers;prayers=()=>{const keep=sns.sel;sns.sel=keep.filter(id=>SN.find(x=>x[0]==id)?.[2]=="r");try{return pr()}finally{sns.sel=keep}};
 /* تسميع: إخفاء سطراً سطراً (أو الآية إن كانت أقصر من السطر) */
 function wrapWords(){app.querySelectorAll(".v:not([data-wd])").forEach(v=>{v.dataset.wd=1;const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT),ns=[];for(let n;n=w.nextNode();)n.nodeValue.trim()&&ns.push(n);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p.trim())return f.append(p);const e=document.createElement("span");e.className="w h";e.textContent=p;f.append(e)});n.replaceWith(f)})})}
-const top=x=>x.getBoundingClientRect().top,unit=w=>{const t=top(w),h=w.getBoundingClientRect().height||10;return[...w.closest(".v").querySelectorAll(".w")].filter(x=>Math.abs(top(x)-t)<h*.5)};
+window.wrapWords=wrapWords;const top=x=>x.getBoundingClientRect().top,unit=w=>{const t=top(w),h=w.getBoundingClientRect().height||10;return[...w.closest(".v").querySelectorAll(".w")].filter(x=>Math.abs(top(x)-t)<h*.5)};
 document.addEventListener("click",e=>{if(!hide)return;const v=e.target.closest(".v");if(!v||!v.querySelector(".w"))return;e.stopImmediatePropagation();e.preventDefault();let w=e.target.closest(".w");if(!w){let d=1e12;v.querySelectorAll(".w").forEach(x=>{for(const r of x.getClientRects()){const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),q=dx*dx+dy*dy;if(q<d){d=q;w=x}}})}if(!w)return;const u=unit(w),on=w.classList.contains("h");u.forEach(x=>x.classList.toggle("h",!on))},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tsm]");if(!b)return;const ws=[...document.querySelectorAll(".w")];if(b.dataset.tsm=="all")return ws.forEach(x=>x.classList.add("h"));const f=ws.find(x=>x.classList.contains("h"));f&&unit(f).forEach(x=>x.classList.remove("h"))});
 const r3=render;render=s=>{r3(s);const pg=location.hash.slice(1).split("/")[0];
@@ -117,7 +117,7 @@ new MutationObserver(()=>requestAnimationFrame(arabize)).observe(app,{childList:
 const ordAd=()=>{const f=app.querySelector(".card.focus"),t=app.querySelector(".tabs2,.tabs");f&&t&&(f.compareDocumentPosition(t)&4)&&t.after(f)};
 /* قلب صفحات المصحف */
 let lastPg=page;
-const r4=render;render=s=>{r4(s);ordAd();setPlay();const leaf=app.querySelector(".leaf");if(leaf&&page!=lastPg&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const d=page>lastPg?-1:1;leaf.animate([{opacity:0,transform:`perspective(1000px) rotateY(${d*16}deg) translateX(${d*40}px)`,transformOrigin:d<0?"right":"left"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPg=page};
+const rx4=render;render=s=>{rx4(s);ordAd();setPlay();const leaf=app.querySelector(".leaf");if(leaf&&page!=lastPg&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const d=page>lastPg?-1:1;leaf.animate([{opacity:0,transform:`perspective(1000px) rotateY(${d*16}deg) translateX(${d*40}px)`,transformOrigin:d<0?"right":"left"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPg=page};
 onhashchange=render;render(true);
 (()=>{let t;const sync=()=>{t=0;const on=app.classList.contains("hide")&&app.querySelector(".v");
 if(!on){delete app.dataset.hs;$("#tsm")?.remove();return}

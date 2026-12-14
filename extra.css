@@ -81,3 +81,11 @@ button[data-badge].locked{background:var(--card)!important;border:1px solid var(
 .dark .bsum{background:linear-gradient(135deg,#0d4733,#12302a)!important;box-shadow:0 10px 28px #0008}
 .dark .tabs2 .btn{background:var(--card);color:var(--ink);border:1px solid var(--line)}.dark .tabs2 .btn.on{background:#b89245;color:#0b1d17}
 .dark progress{accent-color:#d9b765}
+
+.reading .leaf{animation:none!important}
+[data-do=playpage] i{display:inline-block}[data-do=playpage].playing{background:#b89245;color:#002b1b}[data-do=playpage]{transition:background .3s,color .3s}
+.al{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}.al input[type=time]{border:0;background:transparent;font:inherit;color:var(--ink)}
+.alr{display:flex;align-items:center;gap:6px}.alx{border:0;background:none;color:inherit;opacity:.5;font-size:16px;padding:6px;transition:opacity .2s,transform .2s}.alx:active{transform:scale(.8)}
+#modal h3{margin:16px 2px 4px;font-size:15px;opacity:.7}#modal .hint{opacity:.7;margin:4px 0 8px}
+.tabs2{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:10px}
+.card.focus{animation:pop .4s both;text-align:center}.tap{transition:transform .15s,box-shadow .3s}.tap:active{transform:scale(.93)}

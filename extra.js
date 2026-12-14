@@ -22,6 +22,15 @@ add("h","hamd","الحمد بعد الطعام والشراب","الحمد لل�
 add("h","sleep","الوضوء والنوم على الشق الأيمن","قبل النوم","sleep");
 add("h","salam","إفشاء السلام","","salam");
 add("h","smile","التبسم في وجه أخيك","","smile");
+Object.assign(SNE,{"x_fitra": ["صحيح مسلم", "257", "حَدَّثَنِي أَبُو الطَّاهِرِ، وَحَرْمَلَةُ بْنُ يَحْيَى، قَالاَ أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي يُونُسُ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيَّبِ، عَنْ أَبِي هُرَيْرَةَ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم أَنَّهُ قَالَ «الْفِطْرَةُ خَمْسٌ الاِخْتِتَانُ وَالاِسْتِحْدَادُ وَقَصُّ الشَّارِبِ وَتَقْلِيمُ الأَظْفَارِ وَنَتْفُ الإِبْطِ» ."], "x_istikh": ["صحيح البخاري", "6382", "حَدَّثَنَا مُطَرِّفُ بْنُ عَبْدِ اللَّهِ أَبُو مُصْعَبٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ أَبِي الْمَوَالِ، عَنْ مُحَمَّدِ بْنِ الْمُنْكَدِرِ، عَنْ جَابِرٍ ـ رضى الله عنه ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يُعَلِّمُنَا الاِسْتِخَارَةَ فِي الأُمُورِ كُلِّهَا كَالسُّورَةِ مِنَ الْقُرْآنِ «إِذَا هَمَّ بِالأَمْرِ فَلْيَرْكَعْ رَكْعَتَيْنِ، ثُمَّ يَقُولُ اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي ـ أَوْ قَالَ عَاجِلِ أَمْرِي وَآجِلِهِ ـ فَاقْدُرْهُ لِي، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي ـ أَوْ قَالَ فِي عَاجِلِ أَمْرِي وَآجِلِهِ ـ فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ رَضِّنِي بِهِ. وَيُسَمِّي حَاجَتَهُ»."], "x_sayyid": ["صحيح البخاري", "6323", "حَدَّثَنَا مُسَدَّدٌ، حَدَّثَنَا يَزِيدُ بْنُ زُرَيْعٍ، حَدَّثَنَا حُسَيْنٌ، حَدَّثَنَا عَبْدُ اللَّهِ بْنُ بُرَيْدَةَ، عَنْ بُشَيْرِ بْنِ كَعْبٍ، عَنْ شَدَّادِ بْنِ أَوْسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ «سَيِّدُ الاِسْتِغْفَارِ اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ. إِذَا قَالَ حِينَ يُمْسِي فَمَاتَ دَخَلَ الْجَنَّةَ ـ أَوْ كَانَ مِنْ أَهْلِ الْجَنَّةِ ـ وَإِذَا قَالَ حِينَ يُصْبِحُ فَمَاتَ مِنْ يَوْمِهِ». مِثْلَهُ."], "x_cover": ["صحيح مسلم", "2014", "وَحَدَّثَنَا عَمْرٌو النَّاقِدُ، حَدَّثَنَا هَاشِمُ بْنُ الْقَاسِمِ، حَدَّثَنَا اللَّيْثُ بْنُ سَعْدٍ، حَدَّثَنِي يَزِيدُ، بْنُ عَبْدِ اللَّهِ بْنِ أُسَامَةَ بْنِ الْهَادِ اللَّيْثِيُّ عَنْ يَحْيَى بْنِ سَعِيدٍ، عَنْ جَعْفَرِ بْنِ عَبْدِ اللَّهِ بْنِ الْحَكَمِ، عَنِ الْقَعْقَاعِ بْنِ حَكِيمٍ، عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ «غَطُّوا الإِنَاءَ وَأَوْكُوا السِّقَاءَ فَإِنَّ فِي السَّنَةِ لَيْلَةً يَنْزِلُ فِيهَا وَبَاءٌ لاَ يَمُرُّ بِإِنَاءٍ لَيْسَ عَلَيْهِ غِطَاءٌ أَوْ سِقَاءٍ لَيْسَ عَلَيْهِ وِكَاءٌ إِلاَّ نَزَلَ فِيهِ مِنْ ذَلِكَ الْوَبَاءِ» ."], "x_khala": ["صحيح البخاري", "6322", "حَدَّثَنَا مُحَمَّدُ بْنُ عَرْعَرَةَ، حَدَّثَنَا شُعْبَةُ، عَنْ عَبْدِ الْعَزِيزِ بْنِ صُهَيْبٍ، عَنْ أَنَسِ بْنِ مَالِكٍ ـ رضى الله عنه ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا دَخَلَ الْخَلاَءَ قَالَ «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ»."], "x_sneeze": ["صحيح البخاري", "6224", "حَدَّثَنَا مَالِكُ بْنُ إِسْمَاعِيلَ، حَدَّثَنَا عَبْدُ الْعَزِيزِ بْنُ أَبِي سَلَمَةَ، أَخْبَرَنَا عَبْدُ اللَّهِ بْنُ دِينَارٍ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ «إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلِ الْحَمْدُ لِلَّهِ. وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ يَرْحَمُكَ اللَّهُ. فَإِذَا قَالَ لَهُ يَرْحَمُكَ اللَّهُ. فَلْيَقُلْ يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ»."], "x_home": ["صحيح مسلم", "2018", "حَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى الْعَنَزِيُّ، حَدَّثَنَا الضَّحَّاكُ، - يَعْنِي أَبَا عَاصِمٍ - عَنِ ابْنِ، جُرَيْجٍ أَخْبَرَنِي أَبُو الزُّبَيْرِ، عَنْ جَابِرِ بْنِ عَبْدِ اللَّهِ، أَنَّهُ سَمِعَ النَّبِيَّ صلى الله عليه وسلم يَقُولُ «إِذَا دَخَلَ الرَّجُلُ بَيْتَهُ فَذَكَرَ اللَّهَ عِنْدَ دُخُولِهِ وَعِنْدَ طَعَامِهِ قَالَ الشَّيْطَانُ لاَ مَبِيتَ لَكُمْ وَلاَ عَشَاءَ . وَإِذَا دَخَلَ فَلَمْ يَذْكُرِ اللَّهَ عِنْدَ دُخُولِهِ قَالَ الشَّيْطَانُ أَدْرَكْتُمُ الْمَبِيتَ . وَإِذَا لَمْ يَذْكُرِ اللَّهَ عِنْدَ طَعَامِهِ قَالَ أَدْرَكْتُمُ الْمَبِيتَ وَالْعَشَاءَ» ."]});
+add("h","fitra","سنن الفطرة (الاستحداد وقص الشارب والأظفار)","كل أسبوعين تقريباً","x_fitra");
+add("h","istikh","صلاة الاستخارة عند الحاجة","ركعتان ثم الدعاء","x_istikh");
+add("h","sayyid","سيد الاستغفار صباحاً ومساءً","اللهم أنت ربي...","x_sayyid");
+add("h","cover","تغطية الإناء وإطفاء المصابيح قبل النوم","عند المساء","x_cover");
+add("h","khala","دعاء دخول الخلاء","أعوذ بالله من الخبث والخبائث","x_khala");
+add("h","sneeze","حمد العاطس وتشميته","الحمد لله / يرحمك الله","x_sneeze");
+add("h","home","ذكر الله عند دخول البيت","التسمية","x_home");
+if(!get("v32")){sns.sel=[...new Set([...sns.sel,"fitra","istikh","sayyid","cover","khala","sneeze","home"])];set("sn",sns);set("v32",1)}
 const sk=SN.find(x=>x[0]=="siwak");sk[2]="h";
 const mon=SN.find(x=>x[0]=="mon");mon[5]=["monthu"];
 if(!get("v21")){sns.sel=[...new Set([...sns.sel,...SN.filter(x=>"rfjh".includes(x[2])&&!["mon","bid","shaw","araf","ashu"].includes(x[0])||x[0]=="thu").map(x=>x[0])])];set("sn",sns);set("v21",1)}
@@ -68,6 +77,48 @@ onhashchange=render;render(true);
 (()=>{const sp=document.getElementById("splash");if(!sp)return;const go=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),450)};const t0=performance.now();requestAnimationFrame(()=>setTimeout(go,Math.max(0,1000-(performance.now()-t0))))})();
 document.querySelector("nav .brand")?.remove();
 
+/* ===== v32: القراء، زر الاستماع، التنبيهات، الأذكار، أرقام عربية، قلب الصفحات ===== */
+for(const k of["b","c","f"])delete ADH[k];ADH.a[0]="مشاري العفاسي";if(as.src!="custom"&&!ADH[as.src]){as.src="a";set("adhanSet",as)}
+const setPlay=()=>{const on=!audio.paused&&!!audio.src;document.querySelectorAll('[data-do="playpage"]').forEach(b=>{const i=b.querySelector("i"),sym=on?"⏸":"▶",txt=on?"إيقاف":"استماع";if(i&&i.textContent!=sym){i.animate([{transform:"scale(.4) rotate(-90deg)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1.3)"});i.textContent=sym}
+const n=[...b.childNodes].reverse().find(x=>x.nodeType==3&&x.nodeValue.trim());n&&n.nodeValue!=txt&&(n.nodeValue=txt);b.classList.toggle("playing",on)})};
+["play","pause","ended","emptied"].forEach(v=>audio.addEventListener(v,setPlay));
+document.addEventListener("click",e=>{const b=e.target.closest('[data-do="playpage"]');if(!b||!audio.src)return;
+if(!audio.paused){e.stopImmediatePropagation();audio.pause();return}
+if(audio.currentTime>0&&!audio.ended&&cur&&document.querySelector(`.v[data-k="${cur}"]`)){e.stopImmediatePropagation();audio.play().catch(()=>{})}},true);
+document.addEventListener("change",e=>{if(e.target.id=="rec"){opt.rec=e.target.value;set("opt",opt);if(!audio.paused&&cur)play(cur)}});
+/* القارئ محمد علي الملا: ملفات سورة كاملة */
+RECS.some(t=>t[0]=="mulla")||RECS.push(["mulla","محمد علي الملا (Way2Quran)"],["mulla2","محمد علي الملا (مداد، أخف حجماً)"]);
+ADH.n=["أحمد النفيس","https://cdn.aladhan.com/audio/adhans/a1.mp3"];
+{const p0=play,U=(n,r)=>r=="mulla2"?`https://archive.org/download/alfirdwsiy1433_gmail_0hggggggggggggg21532543574nbgffffffffffffffffff201711/${String(n).padStart(3,"0")}.mp3`:`https://media.way2quran.com/muhammad-ali-al-mulla/hafs-an-asim/${n}.mp3`,K=()=>opt.rec,L=t=>t.replace(/[^\u0621-\u064A]/g,"").length,MT={};let cs=0,endAt=0,busy=0;
+const prop=(s,dur)=>{const l=Q[s-1][1].map(L);if(s!=1&&s!=9)l[0]+=L(String(BAS()));const T=l.reduce((x,y)=>x+y,0);let c=0;return[0,...l.map(x=>(c+=x)/T*dur)]};
+const times_=s=>MT[K()+s]||get("mt"+K()+s,null)||(audio.duration?prop(s,audio.duration):null);
+/* تقدير حدود الآيات بكشف فواصل الصمت ثم مطابقتها مع أطوال النص */
+async function refine(s){if(busy||MT[K()+s]||get("mt"+K()+s,null))return;busy=1;const rk=K();try{const url=U(s,rk),h=await fetch(url,{method:"HEAD"}),size=+h.headers.get("content-length");if(!size)throw 0;const ctx=new(window.AudioContext||window.webkitAudioContext),env=[],hop=.02,CH=4e6;let acc=0;const D=audio.duration||0;
+for(let o=0;o<size;o+=CH){const r=await fetch(url,{headers:{Range:`bytes=${o}-${Math.min(size-1,o+CH-1)}`}}),buf=await ctx.decodeAudioData(await r.arrayBuffer()).catch(()=>null);if(!buf){acc+=D?CH*D/size:0;continue}const d=buf.getChannelData(0),w=Math.round(buf.sampleRate*hop),i0=Math.round(acc/hop);acc+=buf.duration;for(let i=0,k=0;i+w<=d.length;i+=w,k++){let q=0;for(let j=i;j<i+w;j+=4)q+=d[j]*d[j];env[i0+k]=Math.sqrt(q/(w/4))}}
+ctx.close();const v=env.filter(x=>x!=null).sort((x,y)=>x-y),th=v[Math.floor(v.length*.9)]*.06,c=[];let st=-1;for(let i=0;i<=env.length;i++){const q=i<env.length&&(env[i]??1)<th;if(q&&st<0)st=i;if(!q&&st>=0){(i-st)*hop>=.18&&c.push((st+i)/2*hop);st=-1}}
+const n=Q[s-1][1].length,P=prop(s,env.length*hop);if(n<2||c.length<n-1)throw 0;const K=n-1,M=c.length,bp=[];let prev=c.map(x=>Math.abs(x-P[1]));bp.push(null);
+for(let k=2;k<=K;k++){const cur_=new Float64Array(M),b=new Int32Array(M);let mn=1e18,mi=-1;for(let j=0;j<M;j++){if(j>0&&prev[j-1]<mn){mn=prev[j-1];mi=j-1}cur_[j]=mi<0?1e18:mn+Math.abs(c[j]-P[k]);b[j]=mi}bp.push(b);prev=cur_}
+let j=prev.indexOf(Math.min(...prev));const cut=[];for(let k=K;k>=1;k--){cut[k-1]=c[j];if(k>1)j=bp[k-1][j]}
+let T=[0,...cut];const dur=audio.duration;T.push(dur||env.length*hop);const f=dur?dur/(env.length*hop):1;T=T.map(x=>+(x*f).toFixed(2));MT[rk+s]=T;set("mt"+rk+s,T)}catch(e){}busy=0}
+play=function(t){if(!/^mulla/.test(opt.rec)){endAt=0;return p0(t)}
+const[e,a]=t.split(":").map(Number),go=()=>{const T=times_(e);cur=t;left=+opt.rep;endAt=T&&a<Q[e-1][1].length?T[a]:0;audio.currentTime=T?T[a-1]:0;audio.play().catch(()=>{});mark()};
+$("#player").hidden=false;$("#now").textContent=`${Q[e-1][0]}، الآية ${a}`;$("#pp").textContent="إيقاف مؤقت";
+if(audio.src!=U(e,opt.rec)){audio.src=U(e,opt.rec);audio.addEventListener("loadedmetadata",()=>{go();refine(e)},{once:true})}else go()};
+audio.addEventListener("timeupdate",()=>{if(/^mulla/.test(opt.rec)&&endAt&&audio.currentTime>=endAt){endAt=0;audio.dispatchEvent(new Event("ended"))}})}
+/* التنبيهات */
+alerts=()=>{const g=(t,ks)=>`<h3>${t}</h3>`+ks.map(k=>`<label class="al"><span>${NAMES[k]}</span><span class="alr"><input type="time" data-al="${k}" value="${al[k]||""}"><button type="button" class="alx" data-alx="${k}" aria-label="إيقاف">✕</button></span></label>`).join("");
+modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الصلوات",[0,1,2,3,4])+g("الأذكار",["am","pm"])+g("الورد",["w"]));
+$("#modal").onchange=t=>{if(!t.target.dataset.al)return;al[t.target.dataset.al]=t.target.value;set("alerts",al);window.Notification&&Notification.permission=="default"&&Notification.requestPermission()}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-alx]");if(!b)return;al[b.dataset.alx]="";set("alerts",al);b.previousElementSibling.value=""});
+/* أرقام عربية في الأحاديث */
+const ar=n=>n.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]),arabize=()=>document.querySelectorAll(".hc,#hl,#modal").forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)/[0-9]/.test(n.nodeValue)&&n.parentElement.tagName!="INPUT"&&(n.nodeValue=ar(n.nodeValue))});
+new MutationObserver(()=>requestAnimationFrame(arabize)).observe(app,{childList:true,subtree:true});new MutationObserver(()=>requestAnimationFrame(arabize)).observe(document.body,{childList:true});arabize();
+/* ترتيب الأذكار: الفئات أعلى ثم العدّاد */
+const ordAd=()=>{const f=app.querySelector(".card.focus"),t=app.querySelector(".tabs2,.tabs");f&&t&&(f.compareDocumentPosition(t)&4)&&t.after(f)};
+/* قلب صفحات المصحف */
+let lastPg=page;
+const r4=render;render=s=>{r4(s);ordAd();setPlay();const leaf=app.querySelector(".leaf");if(leaf&&page!=lastPg&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const d=page>lastPg?-1:1;leaf.animate([{opacity:0,transform:`perspective(1000px) rotateY(${d*16}deg) translateX(${d*40}px)`,transformOrigin:d<0?"right":"left"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})}lastPg=page};
+onhashchange=render;render(true);
 (()=>{let t;const sync=()=>{t=0;const on=app.classList.contains("hide")&&app.querySelector(".v");
 if(!on){delete app.dataset.hs;$("#tsm")?.remove();return}
 const fresh=!app.dataset.hs;app.dataset.hs=1;wrapWords();if(fresh)app.querySelectorAll(".w").forEach(w=>w.classList.add("h"));

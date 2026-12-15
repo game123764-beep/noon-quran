@@ -94,6 +94,21 @@ window.SLEEP=()=>[[Q[1][1][254],1,"kursi",["آية الكرسي","2:255"]],[Q[1]
 window.GEN=()=>[["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",100,"sub"],["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",100,"istg"],["اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",10,"salat"]];
 window.EXTRA=t=>[[t=="am"?"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ":"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,"asb"]]}
 window.hnum=(b,n)=>{n=String(n).replace(/\.\d+$/,"");return b=="x"&&HD[n]?`${HD[n][0]}، رقم ${ar(HD[n][1])}`:`${HN[b]}، رقم ${ar(n)}`};
+/* واجهة الحفظ: مراجعة مرتبة، إضافة مطوية، حذف مع تراجع */
+NAMES.w="مراجعة الحفظ وورد القرآن";
+{const snack=(msg,undo)=>{$("#snack")?.remove();document.body.insertAdjacentHTML("beforeend",`<div id="snack"><span>${msg}</span><button type="button">تراجع</button></div>`);const t=setTimeout(()=>$("#snack")?.remove(),5000);$("#snack button").onclick=()=>{clearTimeout(t);undo();$("#snack")?.remove()}};
+document.addEventListener("click",e=>{if(!location.hash.startsWith("#memorize"))return;const d=e.target.closest("[data-del]"),c=e.target.closest("[data-clearq]");if(!d&&!c)return;e.stopImmediatePropagation();e.preventDefault();
+const keys=d?[d.dataset.del]:Object.keys(mem).filter(k=>(k[0]=="h")==(c.dataset.clearq=="h")),snap=keys.map(k=>[k,mem[k],hmem[k]]);keys.forEach(k=>delete mem[k]);set("mem",mem);render(true);
+snack(d?"حُذف من الخطة":`حُذف ${ar(String(keys.length))} من الخطة`,()=>{snap.forEach(([k,m,h])=>{mem[k]=m;h&&(hmem[k]=h)});set("mem",mem);set("hmem",hmem);render(true)})},true);
+const polish=()=>{const h1=app.querySelector("h1");if(!h1||h1.classList.contains("mpol")||!location.hash.startsWith("#memorize"))return;h1.classList.add("mpol");
+const h2=t=>[...app.children].find(x=>x.tagName=="H2"&&x.textContent.includes(t)),rvH=h2("مراجعة اليوم");
+if(rvH){const cards=[];for(let n=rvH.nextElementSibling;n&&n.classList.contains("card")&&n.querySelector("[data-ok]");n=n.nextElementSibling)cards.push(n);
+const k=c=>c.querySelector("[data-ok]").dataset.ok;cards.sort((a,b)=>{const A=mem[k(a)]||{},B=mem[k(b)]||{};return(A.due>B.due?1:A.due<B.due?-1:0)||((A.step||0)-(B.step||0))});
+if(cards.length){cards.forEach(c=>c.remove());const first=cards[0];first.classList.add("rvfocus");rvH.after(first);first.insertAdjacentHTML("beforebegin",`<small class="rvn">المراجعة ${ar("1")} من ${ar(String(cards.length))}</small>`);
+if(cards.length>1){const d=document.createElement("details");d.className="card rest";d.innerHTML=`<summary>باقي مراجعة اليوم (${ar(String(cards.length-1))})</summary>`;cards.slice(1).forEach(c=>d.append(c));first.after(d)}}}
+const addH=h2("إضافة للحفظ");if(addH&&addH.nextElementSibling?.classList.contains("row")){const d=document.createElement("details");d.className="card addm";d.innerHTML="<summary>➕ إضافة سورة أو صفحة للحفظ</summary>";addH.after(d);d.append(addH.nextElementSibling);addH.remove()}
+const plH=h2("خطتي");if(plH){const tab=location.hash.split("/")[1]=="h"?"h":"q",ch=plH.nextElementSibling;ch?.querySelector(".chip")&&ch.insertAdjacentHTML("afterend",`<button type="button" class="btn" data-clearq="${tab}">🗑 مسح ${tab=="h"?"كل الأحاديث":"كل السور"}</button>`)}};
+new MutationObserver(()=>requestAnimationFrame(polish)).observe(app,{childList:true});polish()}
 /* طيّ أقسام نافذة الأذان */
 new MutationObserver(()=>{const m=$("#modal");if(!m||m.dataset.f)return;const box=m.firstElementChild;if(!box)return;const hs=[...box.children].filter(x=>x.tagName=="H2");if(hs.length<2)return;m.dataset.f=1;const ok=box.querySelector("[data-x]"),secs=[];let cur=null;[...box.children].forEach(k=>{if(k===ok||k.tagName=="HR"){k.tagName=="HR"&&k.remove();return}if(k.tagName=="H2"){cur=document.createElement("details");cur.className="sec";cur.open=!secs.length;cur.innerHTML=`<summary>${k.textContent}</summary>`;secs.push(cur);box.insertBefore(cur,ok);k.remove()}else cur&&cur.append(k)})}).observe(document.body,{childList:true});
 /* اختيار الموقع: الدولة ثم المدينة من كل العالم */
@@ -131,7 +146,7 @@ const addX=()=>document.querySelectorAll(".sheet:not(#how)").forEach(x=>{if(!x.q
 new MutationObserver(()=>requestAnimationFrame(()=>{addX();styleSet()})).observe(app,{childList:true,subtree:true});addX();styleSet();
 /* التنبيهات */
 alerts=()=>{const g=(t,ks)=>`<h3>${t}</h3>`+ks.map(k=>`<label class="al"><span>${NAMES[k]}</span><span class="alr"><input type="time" data-al="${k}" value="${al[k]||""}"><button type="button" class="alx" data-alx="${k}" aria-label="إيقاف">✕</button></span></label>`).join("");
-modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الصلوات",[0,1,2,3,4])+g("الأذكار",["am","pm"])+g("الورد",["w"]));
+modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الأذكار",["am","pm"])+g("الورد",["w"]));
 $("#modal").onchange=t=>{if(!t.target.dataset.al)return;al[t.target.dataset.al]=t.target.value;set("alerts",al);window.Notification&&Notification.permission=="default"&&Notification.requestPermission()}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-alx]");if(!b)return;al[b.dataset.alx]="";set("alerts",al);b.previousElementSibling.value=""});
 /* أرقام عربية في الأحاديث */

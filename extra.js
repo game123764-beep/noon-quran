@@ -182,3 +182,19 @@ if(!$("#tsm"))document.body.insertAdjacentHTML("beforeend",'<div id="tsm"><butto
 new MutationObserver(()=>{t||(t=requestAnimationFrame(sync))}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});sync();setInterval(sync,600);document.fonts?.ready.then(sync)})();
 
 (()=>{let d=0;for(const k of Object.keys(mem))if(/^h:(undefined|null)/.test(k)||/^h:[^:]*:(undefined|null)$/.test(k)){delete mem[k];delete hmem[k];d=1}if(d){set("mem",mem);set("hmem",hmem)}})();
+
+/* السنن: صيام في وقته، وصفحة جديدة مرتبة */
+{const hj=d=>{const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric"}).formatToParts(new Date(d+"T12:00"));return{d:+p.find(x=>x.type=="day").value,m:+p.find(x=>x.type=="month").value}};
+const rule={bid:d=>{const h=hj(d);return h.d>=13&&h.d<=15&&h.m!=12},shaw:d=>{const h=hj(d);return h.m==10&&h.d>=2},araf:d=>{const h=hj(d);return h.m==12&&h.d==9},ashu:d=>{const h=hj(d);return h.m==1&&(h.d==9||h.d==10)}};
+const upd={bid:["صيام الأيام البيض","13 و14 و15 من كل شهر هجري"],shaw:["صيام ست من شوال","من ثاني شوال، متتابعة أو متفرقة"],araf:["صيام يوم عرفة","9 ذو الحجة لغير الحاج"],ashu:["صيام عاشوراء","10 محرم، ويُستحب صيام التاسع معه"],mon:["صيام الاثنين","كل اثنين"],thu:["صيام الخميس","كل خميس"]};
+SN.forEach(e=>{if(rule[e[0]])e[7]=rule[e[0]];if(upd[e[0]]){e[1]=upd[e[0]][0];e[4]=upd[e[0]][1]}});
+if(!get("v48")){sns.sel=[...new Set([...sns.sel,"mon","thu","bid","shaw","araf","ashu"])];set("sn",sns);set("v48",1)}
+window.sunnahPage2=()=>{const d=key(),ap=apl(d),dn=sget(d),tot=ap.length,dd=ap.filter(e=>dn.includes(e[0])).length,pc=tot?Math.round(dd/tot*100):0,st=run(t=>act[t]?.snAll),
+hij=new Date().toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),
+T={f:"🌙 صيام اليوم",r:"🕌 الرواتب مع الفرائض",n:"✨ النوافل",j:"🕋 سنن الجمعة",h:"🌿 سنن العادات"},
+item=e=>{const on=dn.includes(e[0]);return`<div class="srow2 ${on?"done":""}"><button type="button" class="chk2" data-sn="${e[0]}|${d}" aria-pressed="${on}"><i>✓</i></button><span class="sn2"><b>${e[1]}</b><small>${e[4]||""}</small></span><button type="button" class="ev2" data-snev="${e[0]}" aria-label="الدليل">❝</button></div>`},
+sec=g=>{let l=ap.filter(e=>e[2]==g);if(!l.length)return"";if(g=="r")l.sort((a,b)=>a[3]-b[3]);const c=l.filter(e=>dn.includes(e[0])).length;let last=-1,html="";l.forEach(e=>{if(g=="r"&&e[3]!==last){last=e[3];html+=`<small class="pl">${P[e[3]]}</small>`}html+=item(e)});
+return`<details class="sec2 g-${g}" ${c<l.length||g=="f"?"open":""}><summary><b>${T[g]}</b><small>${ar(String(c))} / ${ar(String(l.length))}</small></summary>${html}</details>`};
+const msg=!tot?"اختر السنن التي تلتزم بها":pc==100?"أتممت سننك اليوم، تقبّل الله":dd?"أحسنت، تابع":"ابدأ بأيسر سنة";
+return`<a class="back" href="#more"><span>→</span> المزيد</a><h1>السنن والنوافل</h1><div class="card shero"><div class="ring" style="--p:${pc}"><b>${ar(String(dd))}/${ar(String(tot))}</b></div><div><b>${msg}</b><small>${hij}</small><small>🔥 ${ar(String(st))} يوماً متتالياً بإتمام سننك</small></div></div>${["f","r","n","j","h"].map(sec).join("")}<button class="btn on" data-snedit>✎ اختيار السنن</button><p class="small">الصيام يظهر في وقته فقط: الاثنين والخميس والأيام البيض وعاشوراء وعرفة وست شوال.</p>`}}
+const rx5=render;render=s=>{rx5(s);if(location.hash.split("/")[0]=="#sunnah"&&!snEdit&&sns.sel.length)app.innerHTML=sunnahPage2()};onhashchange=render;render(true);

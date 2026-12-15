@@ -144,7 +144,6 @@ progress{height:8px;border-radius:9px;accent-color:#b89245;width:100%}
 
 .v.hl{background:#b8924545;border-radius:8px;box-shadow:0 0 0 3px #b8924566;animation:hlp 1.6s ease-in-out 3}@keyframes hlp{50%{background:#b8924580}}
 #app:has(.mpol) .stats{grid-template-columns:repeat(2,1fr)}#app:has(.mpol) .stats>div:nth-child(3){display:none}#app:has(.mpol)>h1{margin-bottom:4px}
-.week{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}.week button{flex:1 0 46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:8px 2px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s,background .25s}.week button.sel{background:#003522;color:#f9e9c6;transform:translateY(-2px);box-shadow:0 6px 14px #0003}.week button:active{transform:scale(.94)}
 .psum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.psum>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}.psum b{display:block;font-size:22px}.psum small{opacity:.7}
 .prow{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin:8px 0;transition:background .3s,border-color .3s,transform .2s;animation:rise .4s both}.prow.done{border-color:#2e9e5b;background:linear-gradient(0deg,#2e9e5b14,#2e9e5b14),var(--card)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px}.pn b{display:block;font-size:18px}.pn small{opacity:.65}
@@ -163,8 +162,14 @@ progress{height:8px;border-radius:9px;accent-color:#b89245;width:100%}
 .dark .shero{background:linear-gradient(135deg,#0d4733,#12302a)!important}
 
 /* دوائر الصلاة: مسجد/بيت */
-.week .dots{display:flex!important;gap:3px;margin-top:5px;height:auto!important}.week .dots i{display:block!important;width:8px!important;height:8px!important;min-width:8px;border-radius:50%!important;border:1.5px solid #b8a97a99!important;background:transparent!important;box-shadow:none!important;transition:background .3s,border-color .3s,transform .25s}
-.week .dots i.m{background:#2e9e5b!important;border-color:#2e9e5b!important;transform:scale(1.1)}.week .dots i.h{background:#e0a030!important;border-color:#e0a030!important;transform:scale(1.1)}.week .sel .dots i{border-color:#f9e9c680!important}
 .legend{display:flex;gap:16px;justify-content:center;font-size:13px;opacity:.8;margin:0 0 8px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;border:1.5px solid #b8a97a99;display:inline-block}.legend i.m{background:#2e9e5b;border-color:#2e9e5b}.legend i.h{background:#e0a030;border-color:#e0a030}
 .seg2 button.on[data-pr$="m"]{background:#2e9e5b!important;color:#fff!important}.seg2 button.on[data-pr$="h"]{background:#e0a030!important;color:#2b1a00!important}
 .prow.done{border-color:#2e9e5b}
+
+/* شريط أيام صلواتي */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 8px}
+.wkd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 9px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;transition:transform .2s,background .25s,box-shadow .25s}
+.wkd small{font-size:11px;opacity:.7}.wkd b{font-size:16px;line-height:1}.wkd:active{transform:scale(.94)}
+.wkd.sel{background:#003522;color:#f9e9c6;border-color:#003522;box-shadow:0 6px 14px #0003;transform:translateY(-2px)}.dark .wkd.sel{background:#b89245;color:#0b1d17;border-color:#b89245}
+.pdots{display:flex;gap:3px}.pdots em{display:block;width:7px;height:7px;border-radius:50%;border:1.5px solid #9a8c6199;background:transparent;transition:background .3s,border-color .3s}
+.pdots em.m{background:#2e9e5b;border-color:#2e9e5b}.pdots em.h{background:#e0a030;border-color:#e0a030}.wkd.sel .pdots em:not(.m):not(.h){border-color:#f9e9c680}

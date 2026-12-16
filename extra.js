@@ -163,7 +163,7 @@ const addX=()=>document.querySelectorAll(".sheet:not(#how)").forEach(x=>{if(!x.q
 new MutationObserver(()=>{app.querySelector(".sheet")&&requestAnimationFrame(()=>{addX();styleSet()})}).observe(app,{childList:true,subtree:true});addX();styleSet();
 /* التنبيهات */
 alerts=()=>{const g=(t,ks)=>`<h3>${t}</h3>`+ks.map(k=>`<label class="al"><span>${NAMES[k]}</span><span class="alr"><input type="time" data-al="${k}" value="${al[k]||""}"><button type="button" class="alx" data-alx="${k}" aria-label="إيقاف">✕</button></span></label>`).join("");
-modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الأذكار",["am","pm"])+g("الورد",["w"]));
+modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الأذكار",["am","pm","sl"])+g("الورد",["w"]));
 $("#modal").onchange=t=>{if(!t.target.dataset.al)return;al[t.target.dataset.al]=t.target.value;set("alerts",al);window.Notification&&Notification.permission=="default"&&Notification.requestPermission()}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-alx]");if(!b)return;al[b.dataset.alx]="";set("alerts",al);b.previousElementSibling.value=""});
 /* أرقام عربية في الأحاديث */
@@ -202,3 +202,26 @@ let lastH5=location.hash;document.addEventListener("scroll",e=>{e.target.classLi
 const rx5=render;render=s=>{const y=scrollY,h=location.hash;if(h!=lastH5){lastH5=h;if(h.slice(1).split("/")[0]=="prayers"){sel=key();window.__wkl=null}}rx5(s);if(location.hash.split("/")[0]=="#sunnah"&&!snEdit&&sns.sel.length){app.innerHTML=sunnahPage2();s===true&&scrollTo(0,y)}if(h.slice(1).split("/")[0]=="prayers"){const st=app.querySelector(".wk");if(st){if(window.__wkl!=null)st.scrollLeft=window.__wkl;else{const el=st.querySelector(".sel");el&&st.scrollTo({left:el.offsetLeft-(st.clientWidth-el.clientWidth)/2,behavior:"instant"});window.__wkl=st.scrollLeft}}}};if(location.hash.slice(1).split("/")[0]=="prayers")sel=key();onhashchange=render;render(true);
 document.addEventListener("change",e=>{if(e.target.id!="amute")return;e.stopImmediatePropagation();as.mute=e.target.checked;set("adhanSet",as);toast(as.mute?"🔕 سيصلك إشعار فقط عند الأذان":"🔔 سيُرفع الأذان بالصوت")},true);
 {const pa=playAdhan;playAdhan=async(...g)=>{if(!as.mute)return pa(...g);const i=times().findIndex(t=>Date.now()-t>=0&&Date.now()-t<3e4);if(i>=0&&window.Notification?.permission=="granted")navigator.serviceWorker?.ready.then(r=>r.showNotification("حان وقت صلاة "+P[i],{body:`${hm(times()[i])} | ${loc.name}`,tag:"adhan-now",icon:"icon-192.png",dir:"rtl"}));toast("🔕 الأذان صامت: إشعار فقط")}}
+/* البوصلة: فحص الحساس وحالة المعايرة (يعمل على آيفون وأندرويد) */
+{let hist=[],relOnly=0,state="",streak=0;
+const show=(cls,msg,lv)=>{const b=$("#cstat");if(!b||state==cls+msg+lv)return;state=cls+msg+lv;b.className="cstat "+cls;b.innerHTML=(cls=="warn"?'<span class="eight"><span>📱</span></span> ':"")+msg+(lv?`<span class="meter l${lv}"><i></i><i></i><i></i></span><small>دقة الحساس: ${["","ضعيفة","متوسطة","جيدة"][lv]}</small>`:"")};
+const std=a=>{const s=a.reduce((p,h)=>p+Math.sin(h*Math.PI/180),0)/a.length,c=a.reduce((p,h)=>p+Math.cos(h*Math.PI/180),0)/a.length,R=Math.min(1,Math.hypot(s,c));return Math.sqrt(-2*Math.log(Math.max(R,1e-6)))*180/Math.PI};
+onOri=function(t){let e=null;if(t.webkitCompassHeading!=null){e=t.webkitCompassHeading;acc=t.webkitCompassAccuracy}else if(t.alpha!=null&&(t.absolute||t.type=="deviceorientationabsolute"))e=heading(t.alpha,t.beta||0,t.gamma||0);else if(t.alpha!=null)relOnly++;
+if(e==null||isNaN(e))return;e=(e+decl()+360)%360;qgot=true;HD0=HD0==null?e:(HD0+.25*((e-HD0+540)%360-180)+360)%360;paintQ();
+hist.push(e);hist.length>24&&hist.shift();let bad=null;const lv=acc!=null?(acc<0||acc>25?1:acc<=15?3:2):hist.length>=20?(s=>s>14?1:s>6?2:3)(std(hist)):0;
+if(acc!=null)bad=acc<0||acc>25;else if(hist.length>=20)bad=std(hist)>14;
+if(bad==null){show("chk","جارٍ فحص حساس البوصلة…");return}
+streak=bad?Math.min(streak+1,6):Math.max(streak-1,-6);
+if(streak>=3)show("warn","بوصلة هاتفك تحتاج معايرة: حرّك الهاتف في الهواء على شكل ∞ (رقم 8) عدة مرات، وأبعده عن المعادن والمغناطيس.",lv);
+else if(streak<=-2||!bad&&streak<=0)show("ok","✅ بوصلة هاتفك تعمل ولا تحتاج معايرة",lv)};
+document.addEventListener("click",e=>{if(!e.target.closest("[data-qon]"))return;hist=[];relOnly=0;state="";streak=0;show("chk","جارٍ فحص حساس البوصلة…");
+setTimeout(()=>{if(qgot||!$("#cstat"))return;const ios=!!window.DeviceOrientationEvent?.requestPermission;show("bad",relOnly?"❌ هذا الهاتف يعطي اتجاهاً نسبياً فقط، فلا تتوفر بوصلة حقيقية. استخدم الدرجات المكتوبة.":ios?"❌ لم تصل قراءات. على آيفون: الإعدادات ← Safari ← «الحركة والاتجاه» فعّلها، ثم أعد تحميل الصفحة وافتحها عبر HTTPS.":"❌ لا يدعم هذا الجهاز أو المتصفح حساس البوصلة، أو لم تُمنح الإذن. استخدم الدرجات المكتوبة.")},3200)});
+const rx6=render;render=s=>{rx6(s);if(location.hash=="#qibla"&&!$("#cstat")){state="";$("[data-qon]")?.insertAdjacentHTML("beforebegin",'<div id="cstat" class="cstat idle">اضغط «تفعيل البوصلة الحية» لفحص حساس هاتفك</div>')}};onhashchange=render;render(true)}
+/* تذكير بالأذكار اليومية */
+window.RLINK=k=>{const u={am:"#adhkar/am",pm:"#adhkar/pm",sl:"#adhkar/sleep",w:"#memorize"}[k];return u?`<a class="btn on" href="${u}" data-x>ابدأ الآن</a>`:""};
+{const nudge=()=>{const T=times(),n=Date.now(),dn=today().ad||[];let k=null;
+if(n>=T[0]&&n<T[1]&&!dn.includes("am"))k=["am","☀️","أذكار الصباح","وقتها من الفجر إلى الظهر"];
+else if(n>=T[2]&&n<T[3]+72e5&&!dn.includes("pm"))k=["pm","🌇","أذكار المساء","من العصر إلى ما بعد المغرب"];
+else if(n>=T[4]&&!dn.includes("sleep"))k=["sleep","🌙","أذكار النوم","قبل أن تنام"];
+return k?`<a class="nudge" href="#adhkar/${k[0]}"><i>${k[1]}</i><span><b>${k[2]}</b><small>${k[3]} — اضغط للبدء</small></span><em>←</em></a>`:""};
+const rx7=render;render=s=>{rx7(s);const p=location.hash.slice(1).split("/")[0];if((p==""||p=="home")&&!app.querySelector(".nudge")){const nd=nudge();nd&&app.querySelector("h1,.times,.hero")?.insertAdjacentHTML("beforebegin",nd)}};onhashchange=render;render(true)}

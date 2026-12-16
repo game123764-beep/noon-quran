@@ -167,8 +167,8 @@ progress{height:8px;border-radius:9px;accent-color:#b89245;width:100%}
 .prow.done{border-color:#2e9e5b}
 
 /* شريط أيام صلواتي */
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 8px}
-.wkd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 9px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;transition:transform .2s,background .25s,box-shadow .25s}
+.wk{display:flex;gap:6px;margin:4px 0 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:4px 2px 8px}.wk::-webkit-scrollbar{display:none}
+.wkd{flex:0 0 calc((100% - 36px)/7);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 9px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;transition:transform .2s,background .25s,box-shadow .25s}
 .wkd small{font-size:11px;opacity:.7}.wkd b{font-size:16px;line-height:1}.wkd:active{transform:scale(.94)}
 .wkd.sel{background:#003522;color:#f9e9c6;border-color:#003522;box-shadow:0 6px 14px #0003;transform:translateY(-2px)}.dark .wkd.sel{background:#b89245;color:#0b1d17;border-color:#b89245}
 .pdots{display:flex;gap:3px}.pdots em{display:block;width:7px;height:7px;border-radius:50%;border:1.5px solid #9a8c6199;background:transparent;transition:background .3s,border-color .3s}

@@ -163,7 +163,7 @@ const addX=()=>document.querySelectorAll(".sheet:not(#how)").forEach(x=>{if(!x.q
 new MutationObserver(()=>{app.querySelector(".sheet")&&requestAnimationFrame(()=>{addX();styleSet()})}).observe(app,{childList:true,subtree:true});addX();styleSet();
 /* التنبيهات */
 alerts=()=>{const g=(t,ks)=>`<h3>${t}</h3>`+ks.map(k=>`<label class="al"><span>${NAMES[k]}</span><span class="alr"><input type="time" data-al="${k}" value="${al[k]||""}"><button type="button" class="alx" data-alx="${k}" aria-label="إيقاف">✕</button></span></label>`).join("");
-modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الأذكار",["am","pm","sl"])+g("الورد",["w"]));
+modal(`<h2>🔔 التنبيهات</h2><p class="hint">اختر وقت التذكير، واضغط ✕ لإيقافه.</p>`+g("الأذكار",["am","pm","sl"])+g("الورد",["w","kh"]));
 $("#modal").onchange=t=>{if(!t.target.dataset.al)return;al[t.target.dataset.al]=t.target.value;set("alerts",al);window.Notification&&Notification.permission=="default"&&Notification.requestPermission()}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-alx]");if(!b)return;al[b.dataset.alx]="";set("alerts",al);b.previousElementSibling.value=""});
 /* أرقام عربية في الأحاديث */
@@ -206,8 +206,9 @@ document.addEventListener("change",e=>{if(e.target.id!="amute")return;e.stopImme
 {let hist=[],relOnly=0,state="",streak=0;
 const show=(cls,msg,lv)=>{const b=$("#cstat");if(!b||state==cls+msg+lv)return;state=cls+msg+lv;b.className="cstat "+cls;b.innerHTML=(cls=="warn"?'<span class="eight"><span>📱</span></span> ':"")+msg+(lv?`<span class="meter l${lv}"><i></i><i></i><i></i></span><small>دقة الحساس: ${["","ضعيفة","متوسطة","جيدة"][lv]}</small>`:"")};
 const std=a=>{const s=a.reduce((p,h)=>p+Math.sin(h*Math.PI/180),0)/a.length,c=a.reduce((p,h)=>p+Math.cos(h*Math.PI/180),0)/a.length,R=Math.min(1,Math.hypot(s,c));return Math.sqrt(-2*Math.log(Math.max(R,1e-6)))*180/Math.PI};
-onOri=function(t){let e=null;if(t.webkitCompassHeading!=null){e=t.webkitCompassHeading;acc=t.webkitCompassAccuracy}else if(t.alpha!=null&&(t.absolute||t.type=="deviceorientationabsolute"))e=heading(t.alpha,t.beta||0,t.gamma||0);else if(t.alpha!=null)relOnly++;
-if(e==null||isNaN(e))return;e=(e+decl()+360)%360;qgot=true;HD0=HD0==null?e:(HD0+.25*((e-HD0+540)%360-180)+360)%360;paintQ();
+const dg=window.__dg={n:0,abs:0,wk:0,rel:0,acc:null,last:null,perm:"-",t0:0};
+onOri=function(t){dg.n++;t.type=="deviceorientationabsolute"&&dg.abs++;t.webkitCompassHeading!=null&&(dg.wk++,dg.acc=t.webkitCompassAccuracy);let e=null;if(t.webkitCompassHeading!=null){e=t.webkitCompassHeading;acc=t.webkitCompassAccuracy}else if(t.alpha!=null&&(t.absolute||t.type=="deviceorientationabsolute"))e=heading(t.alpha,t.beta||0,t.gamma||0);else if(t.alpha!=null){relOnly++;dg.rel++}
+if(e==null||isNaN(e))return;e=(e+decl()+360)%360;dg.last=Math.round(e);qgot=true;HD0=HD0==null?e:(HD0+.25*((e-HD0+540)%360-180)+360)%360;paintQ();
 hist.push(e);hist.length>24&&hist.shift();let bad=null;const lv=acc!=null?(acc<0||acc>25?1:acc<=15?3:2):hist.length>=20?(s=>s>14?1:s>6?2:3)(std(hist)):0;
 if(acc!=null)bad=acc<0||acc>25;else if(hist.length>=20)bad=std(hist)>14;
 if(bad==null){show("chk","جارٍ فحص حساس البوصلة…");return}
@@ -218,10 +219,65 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-qon]"))return;
 setTimeout(()=>{if(qgot||!$("#cstat"))return;const ios=!!window.DeviceOrientationEvent?.requestPermission;show("bad",relOnly?"❌ هذا الهاتف يعطي اتجاهاً نسبياً فقط، فلا تتوفر بوصلة حقيقية. استخدم الدرجات المكتوبة.":ios?"❌ لم تصل قراءات. على آيفون: الإعدادات ← Safari ← «الحركة والاتجاه» فعّلها، ثم أعد تحميل الصفحة وافتحها عبر HTTPS.":"❌ لا يدعم هذا الجهاز أو المتصفح حساس البوصلة، أو لم تُمنح الإذن. استخدم الدرجات المكتوبة.")},3200)});
 const rx6=render;render=s=>{rx6(s);if(location.hash=="#qibla"&&!$("#cstat")){state="";$("[data-qon]")?.insertAdjacentHTML("beforebegin",'<div id="cstat" class="cstat idle">اضغط «تفعيل البوصلة الحية» لفحص حساس هاتفك</div>')}};onhashchange=render;render(true)}
 /* تذكير بالأذكار اليومية */
-window.RLINK=k=>{const u={am:"#adhkar/am",pm:"#adhkar/pm",sl:"#adhkar/sleep",w:"#memorize"}[k];return u?`<a class="btn on" href="${u}" data-x>ابدأ الآن</a>`:""};
+window.RLINK=k=>{const u={am:"#adhkar/am",pm:"#adhkar/pm",sl:"#adhkar/sleep",w:"#memorize",kh:"#khatma"}[k];return u?`<a class="btn on" href="${u}" data-x>ابدأ الآن</a>`:""};
 {const nudge=()=>{const T=times(),n=Date.now(),dn=today().ad||[];let k=null;
 if(n>=T[0]&&n<T[1]&&!dn.includes("am"))k=["am","☀️","أذكار الصباح","وقتها من الفجر إلى الظهر"];
 else if(n>=T[2]&&n<T[3]+72e5&&!dn.includes("pm"))k=["pm","🌇","أذكار المساء","من العصر إلى ما بعد المغرب"];
 else if(n>=T[4]&&!dn.includes("sleep"))k=["sleep","🌙","أذكار النوم","قبل أن تنام"];
 return k?`<a class="nudge" href="#adhkar/${k[0]}"><i>${k[1]}</i><span><b>${k[2]}</b><small>${k[3]} — اضغط للبدء</small></span><em>←</em></a>`:""};
 const rx7=render;render=s=>{rx7(s);const p=location.hash.slice(1).split("/")[0];if((p==""||p=="home")&&!app.querySelector(".nudge")){const nd=nudge();nd&&app.querySelector("h1,.times,.hero")?.insertAdjacentHTML("beforebegin",nd)}};onhashchange=render;render(true)}
+/* تقرير تشخيص الجهاز + حلول آيفون */
+{const ua=navigator.userAgent||"",inApp=/FBAN|FBAV|Instagram|Line\/|Telegram|WhatsApp|Snapchat|TikTok|MicroMessenger|GSA\//.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+const sup=c=>{try{return CSS.supports(...c)}catch(e){return"؟"}};
+const report=()=>["نسخة التطبيق: 55",`الجهاز: ${ios?"iOS":"غير iOS"} | ${ua.slice(0,110)}`,`الشاشة: ${innerWidth}×${innerHeight} @${devicePixelRatio} | مثبّت كتطبيق: ${matchMedia("(display-mode: standalone)").matches||navigator.standalone?"نعم":"لا"}`,`HTTPS: ${isSecureContext?"نعم":"لا"} | داخل تطبيق تواصل: ${inApp?"نعم":"لا"}`,`الوضع الداكن للنظام: ${matchMedia("(prefers-color-scheme: dark)").matches?"نعم":"لا"} | وضع التطبيق: ${document.documentElement.classList.contains("dark")?"داكن":"فاتح"}`,`دعم dvh: ${sup(["height","100dvh"])} | :has: ${sup(["selector(:has(*))"])} | inset: ${sup(["inset","0"])} | aspect-ratio: ${sup(["aspect-ratio","1"])}`,`DeviceOrientation: ${window.DeviceOrientationEvent?"موجود":"غير موجود"} | طلب إذن: ${DeviceOrientationEvent?.requestPermission?"مطلوب":"غير مطلوب"} | نتيجة الإذن: ${dg.perm}`,`أحداث: ${dg.n} | مطلقة: ${dg.abs} | webkit: ${dg.wk} | نسبية: ${dg.rel} | آخر اتجاه: ${dg.last??"-"} | دقة: ${dg.acc??"-"}`].join("\n");
+const upd=()=>{const p=$("#crep");p&&(p.textContent=report())};setInterval(upd,1000);
+document.addEventListener("click",async e=>{
+if(e.target.closest("[data-ccopy]")){e.stopImmediatePropagation();const t=report();try{await navigator.clipboard.writeText(t);toast("تم نسخ التقرير")}catch(err){const r=document.createRange();r.selectNodeContents($("#crep"));getSelection().removeAllRanges();getSelection().addRange(r);toast("حدّد النص وانسخه يدوياً")}return}
+if(e.target.closest("[data-qon]")){dg.n=0;dg.abs=dg.wk=dg.rel=0;try{const m=window.DeviceMotionEvent?.requestPermission;m&&DeviceMotionEvent.requestPermission().catch(()=>{});const r=window.DeviceOrientationEvent?.requestPermission;dg.perm=r?"قيد الطلب":"غير مطلوب";r&&DeviceOrientationEvent.requestPermission().then(v=>{dg.perm=v}).catch(err=>{dg.perm="خطأ: "+(err&&err.name)})}catch(err){}
+setTimeout(()=>{const b=$("#cstat");if(!b||qgot)return;if(!isSecureContext)b.textContent="❌ المتصفح يمنع الحساسات لأن الصفحة ليست عبر HTTPS. افتح الموقع بعنوان يبدأ بـ https://";else if(inApp)b.textContent="❌ أنت داخل متصفح مدمج في تطبيق (واتساب أو تيليجرام أو غيره) ولا يسمح بالبوصلة. افتح الرابط في Safari أو Chrome.";else if(ios&&dg.perm!="granted")b.textContent="❌ لم يُمنح إذن الحساسات. على آيفون: الإعدادات ← Safari ← «الحركة والاتجاه» (Motion & Orientation Access) فعّلها، ثم أغلق Safari تماماً وافتح الصفحة واضغط تفعيل البوصلة.";b&&(b.className="cstat bad")},3400)}},true);
+const rx8=render;render=s=>{rx8(s);if(location.hash=="#qibla"&&!$(".cdiag")){$("#cstat")?.insertAdjacentHTML("afterend",'<details class="cdiag card"><summary>🔧 تفاصيل فحص الجهاز</summary><pre id="crep"></pre><button type="button" class="btn" data-ccopy>نسخ التقرير وإرساله للدعم</button></details>');upd();if(inApp||!isSecureContext)$("#cstat").textContent=inApp?"⚠️ أنت داخل متصفح مدمج قد يمنع البوصلة. الأفضل فتح الرابط في Safari أو Chrome.":"⚠️ الصفحة ليست عبر HTTPS فلن تعمل البوصلة."}};
+document.addEventListener("touchmove",e=>{const m=$("#modal");m&&!e.target.closest("#modal>div")&&e.cancelable&&e.preventDefault()},{passive:false});
+onhashchange=render;render(true)}
+/* الختمة: صفحة متابعة، تحفيز، تذكير، استمرارية، أوسمة */
+NAMES.kh="ورد الختمة";
+{const JS=[1,22,42,62,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582],DAY=864e5;
+const day0=k=>new Date(k+"T12:00").getTime(),rpOf=k=>(act[k]?.rp||[]).length;
+const st=()=>{const t=key(),keys=Object.keys(act).filter(k=>rpOf(k)>0).sort(),start=get("khstart",null)||keys[0]||t,el=Math.max(0,Math.round((day0(t)-day0(start))/DAY)),left=Math.max(1,plan-el),rd=rpOf(t),rem=604-pages.length,target=Math.max(1,Math.ceil((rem+rd)/left)),done=pages.length>=604,
+last7=[...Array(7)].reduce((n,_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return n+rpOf(key(d))},0),pace=last7/7,fin=rem<=0?null:pace>0?Math.ceil(rem/pace):null,
+juz=JS.filter((s,i)=>{const e=(JS[i+1]||605)-1;for(let p=s;p<=e;p++)if(!pages.includes(p))return false;return true}).length,
+nextP=(()=>{const pg=get("page",1);for(let p=pg;p<=604;p++)if(!pages.includes(p))return p;for(let p=1;p<pg;p++)if(!pages.includes(p))return p;return 604})(),
+streak=run(k=>rpOf(k)>0),best=Math.max(0,...Object.keys(act).map(rpOf));
+return{t,start,el,left,rd,rem,target,done,pace,fin,juz,nextP,streak,best,pct:Math.round(pages.length/604*100),cycles:get("khcount",0)}};
+window.__kst=st;
+const msg=s=>{if(s.done)return["🎉","ما شاء الله! أتممت الختمة، تقبّل الله منك وبارك فيك. ابدأ ختمة جديدة وأنت على هذا العزم."];
+if(!pages.length)return["🌱","ابدأ اليوم بصفحة واحدة. «أحبّ الأعمال إلى الله أدومها وإن قلّ» (متفق عليه)."];
+if(s.rd>=s.target)return["✅","تقبّل الله! أتممت وردك اليوم. استمرارك هو أجمل ما فيه."];
+if(s.rd>0)return["🌿",`أحسنت، قرأت ${ar(String(s.rd))}. بقي لك ${ar(String(s.target-s.rd))} لإتمام وردك اليوم.`];
+if(s.streak>=3)return["🔥",`حافظت على ${ar(String(s.streak))} أيام متتالية، لا تقطع السلسلة اليوم.`];
+if(s.el>=plan)return["⏳","تأخرت عن خطتك قليلاً، لا بأس: اقرأ اليوم وعوّض شيئاً فشيئاً. «الماهر بالقرآن مع السفرة الكرام البررة» (متفق عليه)."];
+return["📖",`وردك اليوم ${ar(String(s.target))} ${s.target>2?"صفحات":"صفحة"}. ابدأ بصفحة واحدة وسيتبعها غيرها.`]};
+window.khatmaPage=()=>{const s=st(),[ic,tx]=msg(s),pw=Math.min(100,Math.round(s.rd/s.target*100)),fd=s.fin?new Date(Date.now()+s.fin*DAY).toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"}):"—";
+return`<a class="back" href="#home"><span>→</span> الرئيسية</a><h1>ختمتي</h1>
+<div class="card khero"><div class="ring" style="--p:${s.pct}"><b>${ar(String(s.pct))}٪</b></div><div><b>${ar(String(pages.length))} من ${ar("604")} صفحة</b><small>أتممت ${ar(String(s.juz))} من ${ar("30")} جزءاً</small><small>${s.cycles?`ختمات سابقة: ${ar(String(s.cycles))}`:"ختمتك الأولى"}</small></div></div>
+<div class="card kmsg"><i>${ic}</i><p>${tx}</p></div>
+<div class="card ktoday"><div class="row2"><b>ورد اليوم</b><span>${ar(String(s.rd))} / ${ar(String(s.target))} صفحة</span></div><progress max="100" value="${pw}"></progress>${s.done?"":`<a class="btn on" href="#p/${s.nextP}">${s.rd?"تابع القراءة":"ابدأ ورد اليوم"} ← صفحة ${ar(String(s.nextP))}</a>`}</div>
+<div class="kstats"><div><b>${ar(String(s.streak))}</b><small>أيام متتالية 🔥</small></div><div><b>${ar(String(s.best))}</b><small>أكثر ورد في يوم</small></div><div><b>${ar(String(s.rem))}</b><small>صفحة متبقية</small></div></div>
+<div class="card"><div class="row2"><b>خطة الختمة</b><span>تنتهي بعد ${ar(String(Math.max(0,plan-s.el)))} يوماً</span></div><div class="row"><span>أريد أن أختم في</span><select id="plan">${[7,15,30,60,90,180,365].map(t=>`<option ${t==plan?"selected":""}>${t}</option>`).join("")}</select><span>يوماً</span></div><small class="small">وتيرتك الحالية تُنهي الختمة تقريباً في: <b>${fd}</b></small></div>
+<label class="al">⏰ تذكير يومي بالورد<input type="time" data-khal value="${al.kh||""}"></label>
+${s.done?`<button type="button" class="btn on" data-khnew>🎉 ابدأ ختمة جديدة</button>`:""}`};
+const rx9=render;render=s=>{rx9(s);const h=location.hash.slice(1).split("/")[0];
+if(h=="khatma")app.innerHTML=khatmaPage();
+if((h==""||h=="home")&&!app.querySelector(".khcard")&&pages!==undefined){const s=st();app.querySelector(".nudge,h1,.times,.hero")?.insertAdjacentHTML("beforebegin",`<a class="khcard" href="#khatma"><i>📖</i><span><b>ختمتي ${ar(String(s.pct))}٪</b><small>${s.done?"أتممت الختمة 🎉":`ورد اليوم ${ar(String(Math.min(s.rd,s.target)))} / ${ar(String(s.target))} صفحة`}</small><progress max="${s.target}" value="${Math.min(s.rd,s.target)}"></progress></span><em>←</em></a>`)}};
+document.addEventListener("change",e=>{if(!e.target.matches("[data-khal]"))return;al.kh=e.target.value;set("alerts",al);window.Notification&&Notification.permission=="default"&&Notification.requestPermission();toast(e.target.value?"تم ضبط تذكير الورد":"أُوقف التذكير")});
+document.addEventListener("click",e=>{if(!e.target.closest("[data-khnew]"))return;e.stopImmediatePropagation();modal(`<i class="medal">🎉</i><h2>ختمة جديدة</h2><p>سيُصفَّر عدّاد الصفحات وتُسجَّل هذه الختمة في إنجازاتك. هل تبدأ ختمة جديدة؟</p><button type="button" class="btn on" data-khyes>نعم، ابدأ</button>`)},true);
+document.addEventListener("click",e=>{if(!e.target.closest("[data-khyes]"))return;e.stopImmediatePropagation();set("khcount",get("khcount",0)+1);pages.length=0;set("khatma",pages);set("khstart",key());set("khm",0);$("#modal")?.remove();render(true);party();toast("بدأت ختمة جديدة، وفقك الله")},true);
+/* احتفال بالمراحل + أوسمة */
+const chkKh=()=>{if(!pages.length)return;!get("khstart",null)&&set("khstart",st().start);const p=Math.floor(pages.length/604*100),got=get("khm",0),m=[100,75,50,25,10].find(v=>p>=v&&got<v);if(m){set("khm",m);party();toast(m==100?"🎉 أتممت الختمة! تقبّل الله":`🌟 بلغت ${ar(String(m))}٪ من الختمة، واصل`)}};
+document.addEventListener("click",()=>setTimeout(chkKh,120),true);
+const ab2=allBadges;allBadges=()=>{const b=ab2(),s=st();
+[[60,"عُشر الختمة"],[151,"ربع الختمة"],[302,"نصف الختمة"],[453,"ثلاثة أرباع"],[604,"ختمة كاملة"]].forEach(([g,n])=>b.push(["📖",n,`أتمّ ${g} صفحة في الختمة الحالية`,pages.length,g]));
+[3,7,14,30,60,100].forEach(g=>b.push(["🔥",`${ar(String(g))} يوماً مع القرآن`,`اقرأ القرآن ${g} أياماً متتالية`,s.streak,g]));
+[5,10,20].forEach(g=>b.push(["⚡",`ورد غزير ${ar(String(g))}`,`اقرأ ${g} صفحات في يوم واحد`,s.best,g]));
+[1,5,10,20,30].forEach(g=>b.push(["🧩",`${ar(String(g))} ${g>10?"جزءاً":"أجزاء"}`,`أتمّ ${g} من الأجزاء`,s.juz,g]));
+[1,2,3,5,10].forEach(g=>b.push(["🏅",`${ar(String(g))} ختمات`,`أتمّ ${g} ختمات`,s.cycles+(s.done?1:0),g]));return b};
+chkKh()}

@@ -258,15 +258,19 @@ if(s.rd>0)return["🌿",`أحسنت، قرأت ${ar(String(s.rd))}. بقي لك 
 if(s.streak>=3)return["🔥",`حافظت على ${ar(String(s.streak))} أيام متتالية، لا تقطع السلسلة اليوم.`];
 if(s.el>=plan)return["⏳","تأخرت عن خطتك قليلاً، لا بأس: اقرأ اليوم وعوّض شيئاً فشيئاً. «الماهر بالقرآن مع السفرة الكرام البررة» (متفق عليه)."];
 return["📖",`وردك اليوم ${ar(String(s.target))} ${s.target>2?"صفحات":"صفحة"}. ابدأ بصفحة واحدة وسيتبعها غيرها.`]};
-window.khatmaPage=()=>{const s=st(),[ic,tx]=msg(s),pw=Math.min(100,Math.round(s.rd/s.target*100)),fd=s.fin?new Date(Date.now()+s.fin*DAY).toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"}):"—";
-return`<a class="back" href="#home"><span>→</span> الرئيسية</a><h1>ختمتي</h1>
-<div class="card khero"><div class="ring" style="--p:${s.pct}"><b>${ar(String(s.pct))}٪</b></div><div><b>${ar(String(pages.length))} من ${ar("604")} صفحة</b><small>أتممت ${ar(String(s.juz))} من ${ar("30")} جزءاً</small><small>${s.cycles?`ختمات سابقة: ${ar(String(s.cycles))}`:"ختمتك الأولى"}</small></div></div>
-<div class="card kmsg"><i>${ic}</i><p>${tx}</p></div>
-<div class="card ktoday"><div class="row2"><b>ورد اليوم</b><span>${ar(String(s.rd))} / ${ar(String(s.target))} صفحة</span></div><progress max="100" value="${pw}"></progress>${s.done?"":`<a class="btn on" href="#p/${s.nextP}">${s.rd?"تابع القراءة":"ابدأ ورد اليوم"} ← صفحة ${ar(String(s.nextP))}</a>`}</div>
-<div class="kstats"><div><b>${ar(String(s.streak))}</b><small>أيام متتالية 🔥</small></div><div><b>${ar(String(s.best))}</b><small>أكثر ورد في يوم</small></div><div><b>${ar(String(s.rem))}</b><small>صفحة متبقية</small></div></div>
-<div class="card"><div class="row2"><b>خطة الختمة</b><span>تنتهي بعد ${ar(String(Math.max(0,plan-s.el)))} يوماً</span></div><div class="row"><span>أريد أن أختم في</span><select id="plan">${[7,15,30,60,90,180,365].map(t=>`<option ${t==plan?"selected":""}>${t}</option>`).join("")}</select><span>يوماً</span></div><small class="small">وتيرتك الحالية تُنهي الختمة تقريباً في: <b>${fd}</b></small></div>
-<label class="al">⏰ تذكير يومي بالورد<input type="time" data-khal value="${al.kh||""}"></label>
-${s.done?`<button type="button" class="btn on" data-khnew>🎉 ابدأ ختمة جديدة</button>`:""}`};
+window.khatmaPage=()=>{const s=st(),[ic,tx]=msg(s),pw=Math.min(100,Math.round(s.rd/s.target*100)),C=339.29,off=(C*(1-s.pct/100)).toFixed(1),
+fd=s.fin?new Date(Date.now()+s.fin*DAY).toLocaleDateString("ar",{day:"numeric",month:"long"}):"—",
+wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=key(d),on=rpOf(k)>0;return`<span class="kd ${on?"on":""} ${i==6?"today":""}"><i>${on?"✓":""}</i><small>${d.toLocaleDateString("ar",{weekday:"narrow"})}</small></span>`}).join("");
+return`<a class="back" href="#home"><span>→</span> الرئيسية</a>
+<div class="kh2">
+<div class="kring"><svg viewBox="0 0 120 120"><circle class="kbg" cx="60" cy="60" r="54"/><circle class="kfg" cx="60" cy="60" r="54" style="--c:${C};--o:${off}"/></svg><div class="kc"><b>${ar(String(s.pct))}٪</b><small>${ar(String(pages.length))} / ${ar("604")} صفحة</small></div></div>
+<div class="kmsg2"><i>${ic}</i><p>${tx}</p></div>
+<div class="ktoday2"><div class="row2"><b>ورد اليوم</b><span>${ar(String(s.rd))} / ${ar(String(s.target))} صفحة</span></div><progress max="100" value="${pw}"></progress>${s.done?"":`<a class="kgo" href="#p/${s.nextP}"><b>${s.rd?"تابع القراءة":"ابدأ الآن"}</b><small>صفحة ${ar(String(s.nextP))}</small><em>←</em></a>`}</div>
+<div class="kweek">${wk}</div>
+<div class="kstats2"><div><b>${ar(String(s.streak))}</b><small>أيام متتالية 🔥</small></div><div><b>${ar(String(s.juz))}</b><small>جزءاً مكتملاً</small></div><div><b>${fd}</b><small>الانتهاء المتوقع</small></div></div>
+${s.done?`<button type="button" class="kgo new" data-khnew><b>🎉 ابدأ ختمة جديدة</b></button>`:""}
+<details class="kset"><summary>⚙️ الخطة والتذكير</summary><label class="al">⏳ مدة الختمة<select id="plan">${[7,15,30,60,90,180,365].map(t=>`<option value="${t}" ${t==plan?"selected":""}>${ar(String(t))} يوماً</option>`).join("")}</select></label><label class="al">⏰ تذكير يومي<input type="time" data-khal value="${al.kh||""}"></label><small class="small">${s.cycles?`ختمات سابقة: ${ar(String(s.cycles))}. `:""}تُحسب الصفحة عند الضغط على «أتممت قراءتها» في المصحف.</small></details>
+</div>`};
 const rx9=render;render=s=>{rx9(s);const h=location.hash.slice(1).split("/")[0];
 if(h=="more"&&location.hash.split("/")[1]=="khatma")app.innerHTML=khatmaPage();
 if((h==""||h=="home")&&!app.querySelector(".khcard")&&pages!==undefined){const s=st();app.querySelector(".nudge,h1,.times,.hero")?.insertAdjacentHTML("beforebegin",`<a class="khcard" href="#more/khatma"><i>📖</i><span><b>ختمتي ${ar(String(s.pct))}٪</b><small>${s.done?"أتممت الختمة 🎉":`ورد اليوم ${ar(String(Math.min(s.rd,s.target)))} / ${ar(String(s.target))} صفحة`}</small><progress max="${s.target}" value="${Math.min(s.rd,s.target)}"></progress></span><em>←</em></a>`)}};
@@ -287,5 +291,6 @@ chkKh()}
 
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٥٦${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٥٧${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
+onhashchange=()=>render();

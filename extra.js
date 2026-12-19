@@ -307,12 +307,15 @@ document.addEventListener("input",e=>{if(e.target.id!="dq")return;const q=e.targ
 /* الرئيسية: ترتيب مبسّط */
 try{const rxh=render;render=s=>{rxh(s);const hh=location.hash.slice(1).split("/")[0];if((hh==""||hh=="home")&&!app.querySelector(".home2"))tidyHome()};
 const times0=()=>times();
-const CH2=[
-["اقرأ صفحة واحدة من المصحف",()=>(today().rp||[]).length>=1],["اقرأ ثلاث صفحات من المصحف",()=>(today().rp||[]).length>=3],["اقرأ خمس صفحات من المصحف",()=>(today().rp||[]).length>=5],["أتمّ وردك القرآني اليوم",()=>today().read.length>=opt.goal],
-["صلِّ الفجر في المسجد",()=>"m"==log[key()]?.[0]],["صلِّ العشاء في المسجد",()=>"m"==log[key()]?.[4]],["أتمّ الصلوات الخمس اليوم",()=>count(key())==5],["صلِّ ركعتي الضحى",()=>sget(key()).includes("duha")],["صلِّ الوتر قبل أن تنام",()=>sget(key()).includes("witr")],["حافظ على رواتب الصلوات اليوم",()=>sget(key()).filter(i=>(SN.find(e=>e[0]==i)||[])[2]=="r"&&(SN.find(e=>e[0]==i)||[])[3]!=null).length>=5],["قم لصلاة ولو ركعتين في الليل",()=>sget(key()).includes("qiyam2")],
-["أتمّ أذكار الصباح",()=>(today().ad||[]).includes("am")],["أتمّ أذكار المساء",()=>(today().ad||[]).includes("pm")],["أتمّ أذكار النوم",()=>(today().ad||[]).includes("sleep")],["اذكر الله ١٠٠ مرة",()=>Object.values(today().dh).reduce((t,e)=>t+e,0)>=100],["اذكر الله ٣٠٠ مرة",()=>Object.values(today().dh).reduce((t,e)=>t+e,0)>=300],["أتمّ أذكار بعد صلاتين",()=>(today().ad||[]).filter(k=>/^s\d$/.test(k)).length>=2],
-["راجع محفوظاً واحداً",()=>(today().rv||0)>=1],["راجع ثلاثة محفوظات",()=>(today().rv||0)>=3],["أضف سورة أو حديثاً إلى محفوظاتك",null],
-["أكثر من الصلاة على النبي ﷺ ١٠٠ مرة",null],["استغفر الله ١٠٠ مرة",null],["اقرأ سورة الملك قبل النوم",null],["تصدّق ولو بالقليل",null],["صِل رحمك باتصال أو رسالة",null],["ابتسم في وجه أخيك",null],["بِرَّ والديك بكلمة طيبة أو خدمة",null],["أمِط أذى عن الطريق",null],["اسقِ أحداً ماءً أو أطعمه",null],["أصلح بين اثنين أو أحسن لجارك",null],["اقرأ تفسير آية واحدة وتدبّرها",null],["اجلس بعد الفجر تذكر الله حتى تشرق الشمس",null],["اترك ذنباً اعتدته اليوم",null],["اكتب ثلاث نعم تشكر الله عليها",null],["ادعُ لوالديك ولمن تحب في ظهر الغيب",null],["أنفق شيئاً لوجه الله خفية",null],["تعلّم فائدة شرعية جديدة وشاركها",null],["اطلب العلم: اقرأ حديثاً وتأمل معناه",null],["احفظ دعاءً جديداً من قسم الأدعية",null],["احرص على التبكير إلى الصلاة",null],["اخفض صوتك وتحلّ بالحلم في موقف اليوم",null],["أتمّ سننك المختارة اليوم",()=>{const ap=apl(key()),dn=sget(key());return ap.length>0&&ap.every(e=>dn.includes(e[0]))}]].filter(c=>c[1]!==undefined);
+const pgl=()=>get("pgoal",2),SNN=id=>(SN.find(e=>e[0]==id)||[])[1]||id;
+const chText=id=>{const[k,v]=id.split(":");const N=s=>ar(String(s));return({pg:`اقرأ ${N(v)} ${+v>2?"صفحات":v==2?"صفحتين":"صفحة"} من المصحف`,wird:`أتمّ وردك اليومي: ${N(pgl())} ${pgl()>2?"صفحات":pgl()==2?"صفحتين":"صفحة"}`,pr:{"0m":"صلِّ الفجر في المسجد","4m":"صلِّ العشاء في المسجد","all":"أتمّ الصلوات الخمس اليوم","jam":"صلِّ الفرائض كلها في المسجد"}[v],ad:{am:"أتمّ أذكار الصباح",pm:"أتمّ أذكار المساء",sleep:"أتمّ أذكار النوم",two:"أتمّ أذكار بعد صلاتين"}[v],dh:`اذكر الله ${N(v)} مرة`,rv:`راجع ${N(v)} ${v==1?"محفوظاً":"محفوظات"} من خطتك`,sn:v=="all"?"أتمّ كل سننك التي اخترتها اليوم":v=="five"?"أدِّ خمس سنن من سننك اليوم":`أدِّ سنة «${SNN(v)}»`})[k]};
+const chOk=id=>{const[k,v]=id.split(":"),dk=key(),t=today(),dn=t.ad||[];switch(k){case"pg":return(t.rp||[]).length>=+v;case"wird":return(t.rp||[]).length>=pgl();
+case"pr":{const l=log[dk]||{};return v=="all"?count(dk)==5:v=="jam"?[0,1,2,3,4].every(i=>l[i]=="m"):l[+v[0]]=="m"}
+case"ad":return v=="two"?dn.filter(z=>/^s\d$/.test(z)).length>=2:dn.includes(v);case"dh":return Object.values(t.dh||{}).reduce((s,e)=>s+e,0)>=+v;case"rv":return(t.rv||0)>=+v;
+case"sn":{const dnn=sget(dk),ap=apl(dk);return v=="all"?ap.length>0&&ap.every(e=>dnn.includes(e[0])):v=="five"?dnn.length>=5:dnn.includes(v)}}return false};
+const chList=()=>{const fixed=["pg:1","pg:3","pg:5","wird:1","pr:0m","pr:4m","pr:all","pr:jam","ad:am","ad:pm","ad:sleep","ad:two","dh:100","dh:300","sn:all","sn:five"];if(Object.keys(mem).length)fixed.push("rv:1","rv:3");
+return[...fixed,...apl(key()).filter(e=>e[2]!="f").map(e=>"sn:"+e[0])].filter(id=>chText(id))};
+window.__ch={chList,chText,chOk};
 const hsh=s=>{let h=7;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h};
 window.tidyHome=()=>{const q=s=>app.querySelector(s),h2=t=>[...app.querySelectorAll("h2")].find(x=>x.textContent.includes(t));sel=key();
 const hero=q("section.hero"),times=q(".times"),tH=h2("مهام اليوم"),tasks=tH?.nextElementSibling,goal=app.querySelector("#goal")?.closest(".row,label");
@@ -331,14 +334,14 @@ const pi=T.map((t,i)=>[t,i]).filter(p=>now>=p[0]).pop(),ql=pi&&!lg[pi[1]]?`<div 
 /* صيام اليوم */
 const fs=apl(dk).filter(e=>e[2]=="f"),fh=fs.length?`<a class="fastc" href="#sunnah"><i>🌙</i><span><b>${fs[0][1]}</b><small>يُسَنّ اليوم${fs.length>1?" وغيره":""}</small></span><em>←</em></a>`:"";
 /* تحدي اليوم */
-const offs=get("choff",{}),done=get("chdone",{}),idx=hsh(dk)%CH2.length,c=CH2[idx],auto=c[1]?c[1]():false;
-if(auto&&!done[dk]){done[dk]=1;set("chdone",done);setTimeout(party,500)}
-const ok=!!done[dk],chH=`<div class="card chal2 ${ok?"ok":""}"><div class="ct"><b>🎯 تحدي اليوم</b><small>${ar(String(Object.keys(done).length))} تحدياً منجزاً</small></div><p>${c[0]}</p><div class="cb">${ok?`<span class="cdn">✓ أنجزته، تقبّل الله</span>`:`${c[1]?`<span class="cwt">يُحتسب تلقائياً عند إنجازه</span>`:`<button type="button" class="btn on" data-chdone>✓ أنجزته</button>`}`}</div></div>`;
+const cs=get("chtoday",null);let cid;if(cs&&cs.d==dk&&chText(cs.id))cid=cs.id;else{const l=chList();cid=l[hsh(dk)%l.length];set("chtoday",{d:dk,id:cid})}
+const done=get("chdone",{}),auto=chOk(cid);if(auto&&!done[dk]){done[dk]=1;set("chdone",done);setTimeout(party,500)}
+const ok=!!done[dk],chH=`<div class="card chal2 ${ok?"ok":""}"><div class="ct"><b>🎯 تحدي اليوم</b><small>${ar(String(Object.keys(done).length))} تحدياً منجزاً</small></div><p>${chText(cid)}</p><div class="cb">${ok?`<span class="cdn">✓ أنجزته، تقبّل الله</span>`:`<span class="cwt">يُحتسب تلقائياً عند إنجازه</span>`}</div></div>`;
 /* آية عشوائية */
 const cand=window.__vc||(window.__vc=(()=>{const a=[];Q.forEach((s,i)=>s[1].forEach((t,j)=>{const L=t.length;L>70&&L<240&&a.push([i+1,j+1])}));return a})()),v=cand[hsh("v"+dk)%cand.length],vt=Q[v[0]-1][1][v[1]-1],
 vh=`<div class="card verse2"><div class="ct"><b>📖 آية اليوم</b></div><p class="q">${vt}</p><a class="vl" data-hl="${v[0]}:${v[1]}-${v[0]}:${v[1]}" href="#p/${pageOf(v[0],v[1])}">سورة ${Q[v[0]-1][0]} · الآية ${ar(String(v[1]))} ← افتحها في المصحف</a></div>`;
-const rd=(today().read||[]).length,gl=opt.goal||50,pw=Math.min(100,Math.round(rd/gl*100)),
-wh=`<div class="card wird2 ${rd>=gl?"ok":""}"><div class="ct"><b>📖 وردي اليومي</b><span class="gs"><button type="button" data-gstep="-5" aria-label="تقليل الهدف">−</button><em>${ar(String(gl))} آية</em><button type="button" data-gstep="5" aria-label="زيادة الهدف">+</button></span></div><div class="wb"><i style="width:${pw}%"></i></div><div class="wf"><span>${ar(String(rd))} من ${ar(String(gl))} آية · ${ar(String(pw))}٪</span><a href="#p/${get("page",1)}">${rd>=gl?"أتممت وردك ✓":"تابع القراءة ←"}</a></div></div>`;
+const rd=(today().rp||[]).length,gl=pgl(),pw=Math.min(100,Math.round(rd/gl*100)),
+wh=`<div class="card wird2 ${rd>=gl?"ok":""}"><div class="ct"><b>📖 وردي اليومي</b><span class="gs"><button type="button" data-gstep="-1" aria-label="تقليل الهدف">−</button><em>${ar(String(gl))} ${gl>2?"صفحات":gl==2?"صفحتان":"صفحة"}</em><button type="button" data-gstep="1" aria-label="زيادة الهدف">+</button></span></div><div class="wb"><i style="width:${pw}%"></i></div><div class="wf"><span>${ar(String(rd))} من ${ar(String(gl))} ${gl>2?"صفحات":"صفحة"} · ${ar(String(pw))}٪</span><a href="#p/${get("page",1)}">${rd>=gl?"أتممت وردك ✓":"تابع القراءة ←"}</a></div></div>`;
 const box=document.createElement("div");box.className="home2";
 if(hero)box.append(hero);
 box.insertAdjacentHTML("beforeend",vh+advH);
@@ -347,14 +350,13 @@ box.insertAdjacentHTML("beforeend",ql+fh+chH+wh);
 if(tH&&tasks){tH.className="h2s";tH.textContent="مهام اليوم";box.append(tH,tasks)}
 app.innerHTML="";app.append(box)};
 document.addEventListener("click",e=>{const dk=key();let h=0;
-if(e.target.closest("[data-chdone]")){const d=get("chdone",{});d[dk]=1;set("chdone",d);party();h=1}
-else if(e.target.closest("[data-gstep]")){const st=+e.target.closest("[data-gstep]").dataset.gstep;opt.goal=Math.max(5,Math.min(300,(opt.goal||50)+st));set("opt",opt);h=1}
+if(e.target.closest("[data-gstep]")){const st=+e.target.closest("[data-gstep]").dataset.gstep;set("pgoal",Math.max(1,Math.min(60,pgl()+st)));h=1}
 else if(e.target.closest(".home2 .times")&&!e.target.closest("a,button")){location.hash="#prayers"}
 h&&(e.stopImmediatePropagation(),render(true))},true);
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{if(get("lasterrv",0)!=59){set("lasterr","");}window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);set("lasterrv",59)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٢${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٣${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
 onhashchange=()=>render();
 /* حركة ثلاثية الأبعاد خفيفة عند اللمس */
@@ -364,3 +366,4 @@ document.addEventListener("pointerdown",e=>{const t=e.target.closest(sel3);if(t)
 document.addEventListener("pointermove",e=>{el&&tilt(e,el)},{passive:true});
 const end=()=>{if(el){el.style.transition="transform .45s cubic-bezier(.2,.9,.3,1.3)";el.style.transform="";const t=el;setTimeout(()=>{t.style.transition=""},500);el=null}};
 document.addEventListener("pointerup",end,{passive:true});document.addEventListener("pointercancel",end,{passive:true})}}catch(err){console.error(err)}
+document.documentElement.classList.add("xr");

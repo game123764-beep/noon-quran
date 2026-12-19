@@ -256,3 +256,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .verse2{background:linear-gradient(160deg,var(--card),#b8924514);box-shadow:0 8px 22px #0000001a}.home2 .hero{box-shadow:0 10px 26px #00352233}
 .chal2,.verse2,.wird2,.home2 .nudge,.home2 .times,.qlog,.fastc{transition:box-shadow .3s}
 @media(prefers-reduced-motion:reduce){.home2>*{animation:none!important}}
+
+.hero{position:relative;overflow:hidden}.hero::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,#ffffff1c,transparent);animation:sweep 6s 1.5s infinite;pointer-events:none}@keyframes sweep{to{left:140%}}
+@media(prefers-reduced-motion:reduce){.hero::after{animation:none}}

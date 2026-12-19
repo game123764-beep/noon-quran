@@ -231,3 +231,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .home2 .times{margin:0}.home2 blockquote.card{margin:0}
 
 .home2 .fold{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;margin:0}.home2 .fold>summary{cursor:pointer;font-weight:700;padding:10px 0}.home2 .card.goal{display:block;margin:0}.home2 .card.chal{margin:0}
+
+.home2 .dh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.dp{flex:none;background:#b89245;color:#2b1a00;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;animation:pop .45s .2s both}
+.home2 .h2s{margin:4px 2px 0;font-size:17px}.home2 .grid{grid-template-columns:1fr 1fr}

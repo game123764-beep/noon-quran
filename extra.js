@@ -307,20 +307,19 @@ document.addEventListener("input",e=>{if(e.target.id!="dq")return;const q=e.targ
 /* الرئيسية: ترتيب مبسّط */
 try{const rxh=render;render=s=>{rxh(s);const hh=location.hash.slice(1).split("/")[0];if((hh==""||hh=="home")&&!app.querySelector(".home2"))tidyHome()};
 window.tidyHome=()=>{const q=s=>app.querySelector(s),h2=t=>[...app.querySelectorAll("h2")].find(x=>x.textContent.includes(t));
-const hero=q("section.hero"),times=q(".times"),verse=q("blockquote.card"),tH=h2("مهام اليوم"),tasks=tH?.nextElementSibling,fold=q("details.fold"),goal=q(".card.goal"),chal=q(".card.chal"),nud=[...app.querySelectorAll(".nudge")],kh=q(".khcard");
+const times=q(".times"),tH=h2("مهام اليوم"),tasks=tH?.nextElementSibling,nud=q(".nudge"),kh=q(".khcard"),goal=app.querySelector("#goal")?.closest(".row,label"),pct=q("section.hero .ring b")?.textContent||"";
 const n=new Date(),hr=n.getHours(),gr=hr<5?"طاب ليلك":hr<12?"صباح الخير":hr<17?"طاب يومك":hr<20?"مساء الخير":"طاب مساؤك",
-gd=n.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"}),hj=n.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
-const box=document.createElement("div");box.className="home2";box.innerHTML=`<div class="dh"><b>${gr}</b><small>${gd} · ${hj}</small></div>`;
+gd=n.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"}),hj=n.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"});
+const box=document.createElement("div");box.className="home2";
+box.innerHTML=`<div class="dh"><div><b>${gr}</b><small>${gd} · ${hj}</small></div>${pct?`<span class="dp">إنجاز اليوم ${pct}</span>`:""}</div>`;
 const add=e=>{e&&box.append(e)};
-add(times);nud.forEach(add);add(kh);add(hero);add(chal);
-if(tH&&tasks){tH.className="h2s";add(tH);add(tasks)}
-const qa=document.createElement("div");qa.className="qa";qa.innerHTML=[["#more/khatma","📖","الختمة"],["#more/duas","🤲","الأدعية"],["#sunnah","🌙","السنن"],["#qibla","🧭","القبلة"],["#hadith","📜","الأحاديث"],["#prayers","🕌","صلواتي"]].map(t=>`<a href="${t[0]}"><i>${t[1]}</i><span>${t[2]}</span></a>`).join("");add(qa);
-add(verse);add(fold);add(goal);
-[...app.children].forEach(e=>{if(e.tagName!="H2"||e.nextElementSibling)add(e)});
+add(times);add(nud||kh);
+if(tH&&tasks){tH.className="h2s";tH.textContent="مهام اليوم";add(tH);add(tasks)}
+if(goal){const d=document.createElement("details");d.className="card hd2";d.innerHTML="<summary>⚙️ وردي اليومي</summary>";d.append(goal);add(d)}
 app.innerHTML="";app.append(box)}
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{if(get("lasterrv",0)!=59){set("lasterr","");}window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);set("lasterrv",59)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٥٩${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٠${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
 onhashchange=()=>render();

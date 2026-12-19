@@ -306,20 +306,55 @@ document.addEventListener("input",e=>{if(e.target.id!="dq")return;const q=e.targ
 
 /* الرئيسية: ترتيب مبسّط */
 try{const rxh=render;render=s=>{rxh(s);const hh=location.hash.slice(1).split("/")[0];if((hh==""||hh=="home")&&!app.querySelector(".home2"))tidyHome()};
-window.tidyHome=()=>{const q=s=>app.querySelector(s),h2=t=>[...app.querySelectorAll("h2")].find(x=>x.textContent.includes(t));
-const times=q(".times"),tH=h2("مهام اليوم"),tasks=tH?.nextElementSibling,nud=q(".nudge"),kh=q(".khcard"),goal=app.querySelector("#goal")?.closest(".row,label"),pct=q("section.hero .ring b")?.textContent||"";
-const n=new Date(),hr=n.getHours(),gr=hr<5?"طاب ليلك":hr<12?"صباح الخير":hr<17?"طاب يومك":hr<20?"مساء الخير":"طاب مساؤك",
-gd=n.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"}),hj=n.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"});
+const times0=()=>times();
+const CH2=[
+["اقرأ صفحة واحدة من المصحف",()=>(today().rp||[]).length>=1],["اقرأ ثلاث صفحات من المصحف",()=>(today().rp||[]).length>=3],["اقرأ خمس صفحات من المصحف",()=>(today().rp||[]).length>=5],["أتمّ وردك القرآني اليوم",()=>today().read.length>=opt.goal],
+["صلِّ الفجر في المسجد",()=>"m"==log[key()]?.[0]],["صلِّ العشاء في المسجد",()=>"m"==log[key()]?.[4]],["أتمّ الصلوات الخمس اليوم",()=>count(key())==5],["صلِّ ركعتي الضحى",()=>sget(key()).includes("duha")],["صلِّ الوتر قبل أن تنام",()=>sget(key()).includes("witr")],["حافظ على رواتب الصلوات اليوم",()=>sget(key()).filter(i=>(SN.find(e=>e[0]==i)||[])[2]=="r"&&(SN.find(e=>e[0]==i)||[])[3]!=null).length>=5],["قم لصلاة ولو ركعتين في الليل",()=>sget(key()).includes("qiyam2")],
+["أتمّ أذكار الصباح",()=>(today().ad||[]).includes("am")],["أتمّ أذكار المساء",()=>(today().ad||[]).includes("pm")],["أتمّ أذكار النوم",()=>(today().ad||[]).includes("sleep")],["اذكر الله ١٠٠ مرة",()=>Object.values(today().dh).reduce((t,e)=>t+e,0)>=100],["اذكر الله ٣٠٠ مرة",()=>Object.values(today().dh).reduce((t,e)=>t+e,0)>=300],["أتمّ أذكار بعد صلاتين",()=>(today().ad||[]).filter(k=>/^s\d$/.test(k)).length>=2],
+["راجع محفوظاً واحداً",()=>(today().rv||0)>=1],["راجع ثلاثة محفوظات",()=>(today().rv||0)>=3],["أضف سورة أو حديثاً إلى محفوظاتك",null],
+["أكثر من الصلاة على النبي ﷺ ١٠٠ مرة",null],["استغفر الله ١٠٠ مرة",null],["اقرأ سورة الملك قبل النوم",null],["تصدّق ولو بالقليل",null],["صِل رحمك باتصال أو رسالة",null],["ابتسم في وجه أخيك",null],["بِرَّ والديك بكلمة طيبة أو خدمة",null],["أمِط أذى عن الطريق",null],["اسقِ أحداً ماءً أو أطعمه",null],["أصلح بين اثنين أو أحسن لجارك",null],["اقرأ تفسير آية واحدة وتدبّرها",null],["اجلس بعد الفجر تذكر الله حتى تشرق الشمس",null],["اترك ذنباً اعتدته اليوم",null],["اكتب ثلاث نعم تشكر الله عليها",null],["ادعُ لوالديك ولمن تحب في ظهر الغيب",null],["أنفق شيئاً لوجه الله خفية",null],["تعلّم فائدة شرعية جديدة وشاركها",null],["اطلب العلم: اقرأ حديثاً وتأمل معناه",null],["احفظ دعاءً جديداً من قسم الأدعية",null],["احرص على التبكير إلى الصلاة",null],["اخفض صوتك وتحلّ بالحلم في موقف اليوم",null],["أتمّ سننك المختارة اليوم",()=>{const ap=apl(key()),dn=sget(key());return ap.length>0&&ap.every(e=>dn.includes(e[0]))}]].filter(c=>c[1]!==undefined);
+const hsh=s=>{let h=7;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h};
+window.tidyHome=()=>{const q=s=>app.querySelector(s),h2=t=>[...app.querySelectorAll("h2")].find(x=>x.textContent.includes(t));sel=key();
+const hero=q("section.hero"),times=q(".times"),tH=h2("مهام اليوم"),tasks=tH?.nextElementSibling,goal=app.querySelector("#goal")?.closest(".row,label");
+const T=times0(),now=Date.now(),dk=key(),dn=today().ad||[],lg=log[dk]||{};
+const n=new Date(),gd=n.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"}),hj=n.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long"});
+hero?.querySelector(".greet")?.insertAdjacentHTML("afterend",`<small class="hdate">${gd} · ${hj}</small>`);
+/* بطاقات الأذكار */
+const adv=[];const last=T.map((t,i)=>[t,i]).filter(p=>now>=p[0]&&now-p[0]<27e5).pop();
+if(last&&!dn.includes("s"+last[1]))adv.push(["s"+last[1],"📿",`أذكار بعد صلاة ${P[last[1]]}`,"بعد الفريضة مباشرة"]);
+if(now>=T[0]&&now<T[1]&&!dn.includes("am"))adv.push(["am","☀️","أذكار الصباح","وقتها من الفجر إلى الظهر"]);
+else if(now>=T[2]&&now<T[3]+72e5&&!dn.includes("pm"))adv.push(["pm","🌇","أذكار المساء","من العصر إلى ما بعد المغرب"]);
+else if(now>=T[4]&&!dn.includes("sleep"))adv.push(["sleep","🌙","أذكار النوم","قبل أن تنام"]);
+const advH=adv.slice(0,2).map(k=>`<a class="nudge" href="#adhkar/${k[0]}"><i>${k[1]}</i><span><b>${k[2]}</b><small>${k[3]}</small></span><em>←</em></a>`).join("");
+/* تسجيل صلاة الوقت */
+const pi=T.map((t,i)=>[t,i]).filter(p=>now>=p[0]).pop(),ql=pi&&!lg[pi[1]]?`<div class="qlog"><b>هل صليت ${P[pi[1]]}؟</b><span><button type="button" data-pr="${pi[1]}m">في المسجد</button><button type="button" data-pr="${pi[1]}h">في البيت</button></span></div>`:"";
+/* صيام اليوم */
+const fs=apl(dk).filter(e=>e[2]=="f"),fh=fs.length?`<a class="fastc" href="#sunnah"><i>🌙</i><span><b>${fs[0][1]}</b><small>يُسَنّ اليوم${fs.length>1?" وغيره":""}</small></span><em>←</em></a>`:"";
+/* تحدي اليوم */
+const offs=get("choff",{}),done=get("chdone",{}),idx=(hsh(dk)+(offs[dk]||0))%CH2.length,c=CH2[idx],auto=c[1]?c[1]():false;
+if(auto&&!done[dk]){done[dk]=1;set("chdone",done);setTimeout(party,500)}
+const ok=!!done[dk],chH=`<div class="card chal2 ${ok?"ok":""}"><div class="ct"><b>🎯 تحدي اليوم</b><small>${ar(String(Object.keys(done).length))} تحدياً منجزاً</small></div><p>${c[0]}</p><div class="cb">${ok?`<span class="cdn">✓ أنجزته، تقبّل الله</span>`:`${c[1]?`<span class="cwt">يُحتسب تلقائياً عند إنجازه</span>`:`<button type="button" class="btn on" data-chdone>✓ أنجزته</button>`}`}<button type="button" class="btn" data-chnext>🔄 تحدٍّ آخر</button></div></div>`;
+/* آية عشوائية */
+const cand=window.__vc||(window.__vc=(()=>{const a=[];Q.forEach((s,i)=>s[1].forEach((t,j)=>{const L=t.length;L>70&&L<240&&a.push([i+1,j+1])}));return a})()),vo=get("voff",{}),v=cand[(hsh("v"+dk)+(vo[dk]||0))%cand.length],vt=Q[v[0]-1][1][v[1]-1],
+vh=`<div class="card verse2"><div class="ct"><b>📖 آية اليوم</b><button type="button" class="vn" data-vnext aria-label="آية أخرى">🔄</button></div><p class="q">${vt}</p><a class="vl" data-hl="${v[0]}:${v[1]}-${v[0]}:${v[1]}" href="#p/${pageOf(v[0],v[1])}">سورة ${Q[v[0]-1][0]} · الآية ${ar(String(v[1]))} ← افتحها في المصحف</a></div>`;
 const box=document.createElement("div");box.className="home2";
-box.innerHTML=`<div class="dh"><div><b>${gr}</b><small>${gd} · ${hj}</small></div>${pct?`<span class="dp">إنجاز اليوم ${pct}</span>`:""}</div>`;
-const add=e=>{e&&box.append(e)};
-add(times);add(nud||kh);
-if(tH&&tasks){tH.className="h2s";tH.textContent="مهام اليوم";add(tH);add(tasks)}
-if(goal){const d=document.createElement("details");d.className="card hd2";d.innerHTML="<summary>⚙️ وردي اليومي</summary>";d.append(goal);add(d)}
-app.innerHTML="";app.append(box)}
+if(hero)box.append(hero);
+box.insertAdjacentHTML("beforeend",advH);
+if(times)box.append(times);
+box.insertAdjacentHTML("beforeend",ql+fh+chH);
+if(tH&&tasks){tH.className="h2s";tH.textContent="مهام اليوم";box.append(tH,tasks)}
+box.insertAdjacentHTML("beforeend",vh);
+if(goal){const d=document.createElement("details");d.className="card hd2";d.innerHTML="<summary>⚙️ وردي اليومي</summary>";d.append(goal);box.append(d)}
+app.innerHTML="";app.append(box)};
+document.addEventListener("click",e=>{const dk=key();let h=0;
+if(e.target.closest("[data-chdone]")){const d=get("chdone",{});d[dk]=1;set("chdone",d);party();h=1}
+else if(e.target.closest("[data-chnext]")){const o=get("choff",{});o[dk]=(o[dk]||0)+1;set("choff",o);const d=get("chdone",{});delete d[dk];set("chdone",d);h=1}
+else if(e.target.closest("[data-vnext]")){const o=get("voff",{});o[dk]=(o[dk]||0)+1;set("voff",o);h=1}
+else if(e.target.closest(".home2 .times")&&!e.target.closest("a,button")){location.hash="#prayers"}
+h&&(e.stopImmediatePropagation(),render(true))},true);
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{if(get("lasterrv",0)!=59){set("lasterr","");}window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);set("lasterrv",59)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٠${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦١${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
 onhashchange=()=>render();

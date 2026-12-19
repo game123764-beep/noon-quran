@@ -244,3 +244,15 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 .chal2,.verse2{margin:0;padding:14px 16px!important;border-radius:22px!important;animation:rise .5s both}.chal2.ok{border:1px solid #2e9e5b}.ct{display:flex;justify-content:space-between;align-items:center}.ct small{opacity:.65}.chal2 p{font-size:17px;line-height:1.9;margin:8px 0 12px}
 .cb{display:flex;gap:8px}.cb .btn{flex:1;padding:11px 6px}.cdn{flex:1;color:#2e9e5b;font-weight:700;align-self:center}.cwt{flex:1;opacity:.65;font-size:13px;align-self:center}
 .verse2 .q{font-size:22px;line-height:2.2;margin:8px 0}.vn{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:16px;transition:transform .3s}.vn:active{transform:rotate(180deg) scale(.9)}.vl{display:block;color:inherit;opacity:.8;text-decoration:none;font-size:14px}
+
+/* الرئيسية: ورد يومي وحركة ثلاثية الأبعاد */
+.wird2{margin:0;padding:14px 16px!important;border-radius:22px!important}.wird2.ok{border:1px solid #2e9e5b}
+.gs{display:flex;align-items:center;gap:6px}.gs button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1;transition:transform .15s,background .25s}.gs button:active{transform:scale(.85)}.gs em{font-style:normal;font-size:13px;opacity:.75;min-width:56px;text-align:center}
+.wb{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 10px;box-shadow:inset 0 1px 3px #0002}.wb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b89245,#e3c374);transition:width .8s cubic-bezier(.3,.9,.3,1);animation:wfill 1.1s cubic-bezier(.3,.9,.3,1) both;box-shadow:0 0 10px #b8924566}@keyframes wfill{from{width:0}}
+.wird2.ok .wb i{background:linear-gradient(90deg,#2e9e5b,#57c783)}.wf{display:flex;justify-content:space-between;align-items:center}.wf span{opacity:.75;font-size:14px}.wf a{color:inherit;font-weight:700;text-decoration:none}
+.home2{perspective:1100px}.home2>*{transform-style:preserve-3d;will-change:transform;animation:rise3d .75s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes rise3d{from{opacity:0;transform:perspective(800px) rotateX(-14deg) translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.home2>:nth-child(2){animation-delay:.06s!important}.home2>:nth-child(3){animation-delay:.12s!important}.home2>:nth-child(4){animation-delay:.18s!important}.home2>:nth-child(5){animation-delay:.24s!important}.home2>:nth-child(6){animation-delay:.3s!important}.home2>:nth-child(n+7){animation-delay:.36s!important}
+.verse2{background:linear-gradient(160deg,var(--card),#b8924514);box-shadow:0 8px 22px #0000001a}.home2 .hero{box-shadow:0 10px 26px #00352233}
+.chal2,.verse2,.wird2,.home2 .nudge,.home2 .times,.qlog,.fastc{transition:box-shadow .3s}
+@media(prefers-reduced-motion:reduce){.home2>*{animation:none!important}}

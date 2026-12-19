@@ -357,7 +357,7 @@ h&&(e.stopImmediatePropagation(),render(true))},true);
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{if(get("lasterrv",0)!=59){set("lasterr","");}window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);set("lasterrv",59)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٤${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٥${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
 onhashchange=()=>render();
 /* حركة ثلاثية الأبعاد خفيفة عند اللمس */
@@ -367,5 +367,6 @@ document.addEventListener("pointerdown",e=>{const t=e.target.closest(sel3);if(t)
 document.addEventListener("pointermove",e=>{el&&tilt(e,el)},{passive:true});
 const end=()=>{if(el){el.style.transition="transform .45s cubic-bezier(.2,.9,.3,1.3)";el.style.transform="";const t=el;setTimeout(()=>{t.style.transition=""},500);el=null}};
 document.addEventListener("pointerup",end,{passive:true});document.addEventListener("pointercancel",end,{passive:true})}}catch(err){console.error(err)}
+render(true);
 document.documentElement.classList.add("xr");
 chkBadges();

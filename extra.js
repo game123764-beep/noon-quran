@@ -304,7 +304,7 @@ document.addEventListener("input",e=>{if(e.target.id!="dq")return;const q=e.targ
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 
 /* الرئيسية: ترتيب مبسّط */
-try{const rxh=render;render=s=>{rxh(s);const hh=location.hash.slice(1).split("/")[0];if((hh==""||hh=="home")&&!app.querySelector(".home2"))tidyHome()};
+try{const rxh=render;render=s=>{rxh(s);const hh=location.hash.slice(1).split("/")[0];if(hh==""||hh=="home"){if(!app.querySelector(".home2"))tidyHome()}else window.__hmAway=true};
 const times0=()=>times();
 const pgl=()=>get("pgoal",2),SNN=id=>(SN.find(e=>e[0]==id)||[])[1]||id;
 const chText=id=>{const[k,v]=id.split(":");const N=s=>ar(String(s));return({pg:`اقرأ ${N(v)} ${+v>2?"صفحات":v==2?"صفحتين":"صفحة"} من المصحف`,wird:`أتمّ وردك اليومي: ${N(pgl())} ${pgl()>2?"صفحات":pgl()==2?"صفحتين":"صفحة"}`,pr:{"0m":"صلِّ الفجر في المسجد","4m":"صلِّ العشاء في المسجد","all":"أتمّ الصلوات الخمس اليوم","jam":"صلِّ الفرائض كلها في المسجد"}[v],ad:{am:"أتمّ أذكار الصباح",pm:"أتمّ أذكار المساء",sleep:"أتمّ أذكار النوم",two:"أتمّ أذكار بعد صلاتين"}[v],dh:`اذكر الله ${N(v)} مرة`,rv:`راجع ${N(v)} ${v==1?"محفوظاً":"محفوظات"} من خطتك`,sn:v=="all"?"أتمّ كل سننك التي اخترتها اليوم":v=="five"?"أدِّ خمس سنن من سننك اليوم":`أدِّ سنة «${SNN(v)}»`})[k]};
@@ -315,6 +315,7 @@ case"sn":{const dnn=sget(dk),ap=apl(dk);return v=="all"?ap.length>0&&ap.every(e=
 const chList=()=>{const fixed=["pg:1","pg:3","pg:5","wird:1","pr:0m","pr:4m","pr:all","pr:jam","ad:am","ad:pm","ad:sleep","ad:two","dh:100","dh:300","sn:all","sn:five"];if(Object.keys(mem).length)fixed.push("rv:1","rv:3");
 return[...fixed,...apl(key()).filter(e=>e[2]!="f").map(e=>"sn:"+e[0])].filter(id=>chText(id))};
 window.__ch={chList,chText,chOk};
+const updWird=()=>{const w=document.querySelector(".wird2");if(!w)return;const rd=(today().rp||[]).length,gl=pgl(),pw=Math.min(100,Math.round(rd/gl*100)),em=w.querySelector(".gs em");w.classList.toggle("ok",rd>=gl);em.textContent=`${ar(String(gl))} ${gl>2?"صفحات":gl==2?"صفحتان":"صفحة"}`;w.querySelector(".wb i").style.width=pw+"%";w.querySelector(".wf span").textContent=`${ar(String(rd))} من ${ar(String(gl))} ${gl>2?"صفحات":"صفحة"} · ${ar(String(pw))}٪`;w.querySelector(".wf a").textContent=rd>=gl?"أتممت وردك ✓":"تابع القراءة ←";em.animate([{transform:"scale(1.3)",opacity:.5},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1.3)"})};
 const hsh=s=>{let h=7;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h};
 window.tidyHome=()=>{try{tidyHome0()}catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}};
 const tidyHome0=()=>{const q=s=>app.querySelector(s),h2=t=>[...app.querySelectorAll("h2")].find(x=>x.textContent.includes(t));sel=key();
@@ -343,7 +344,7 @@ const cand=Q?(window.__vc||(window.__vc=(()=>{const a=[];Q.forEach((s,i)=>s[1].f
 vh=!v?"":`<div class="card verse2"><div class="ct"><b>📖 آية اليوم</b></div><p class="q">${vt}</p><a class="vl" data-hl="${v[0]}:${v[1]}-${v[0]}:${v[1]}" href="#p/${pageOf(v[0],v[1])}">سورة ${Q[v[0]-1][0]} · الآية ${ar(String(v[1]))} ← افتحها في المصحف</a></div>`;
 const rd=(today().rp||[]).length,gl=pgl(),pw=Math.min(100,Math.round(rd/gl*100)),
 wh=`<div class="card wird2 ${rd>=gl?"ok":""}"><div class="ct"><b>📖 وردي اليومي</b><span class="gs"><button type="button" data-gstep="-1" aria-label="تقليل الهدف">−</button><em>${ar(String(gl))} ${gl>2?"صفحات":gl==2?"صفحتان":"صفحة"}</em><button type="button" data-gstep="1" aria-label="زيادة الهدف">+</button></span></div><div class="wb"><i style="width:${pw}%"></i></div><div class="wf"><span>${ar(String(rd))} من ${ar(String(gl))} ${gl>2?"صفحات":"صفحة"} · ${ar(String(pw))}٪</span><a href="#p/${get("page",1)}">${rd>=gl?"أتممت وردك ✓":"تابع القراءة ←"}</a></div></div>`;
-const box=document.createElement("div");box.className="home2";
+const anim=window.__hmAway!==false;window.__hmAway=false;const box=document.createElement("div");box.className="home2"+(anim?"":" still");
 if(hero)box.append(hero);
 box.insertAdjacentHTML("beforeend",vh+advH);
 if(times)box.append(times);
@@ -351,21 +352,21 @@ box.insertAdjacentHTML("beforeend",ql+fh+chH+wh);
 if(tH&&tasks){tH.className="h2s";tH.textContent="مهام اليوم";box.append(tH,tasks)}
 app.innerHTML="";app.append(box)};
 document.addEventListener("click",e=>{const dk=key();let h=0;
-if(e.target.closest("[data-gstep]")){const st=+e.target.closest("[data-gstep]").dataset.gstep;set("pgoal",Math.max(1,Math.min(60,pgl()+st)));h=1}
+if(e.target.closest("[data-gstep]")){const st=+e.target.closest("[data-gstep]").dataset.gstep;set("pgoal",Math.max(1,Math.min(60,pgl()+st)));updWird();h=2}
 else if(e.target.closest(".home2 .times")&&!e.target.closest("a,button")){location.hash="#prayers"}
-h&&(e.stopImmediatePropagation(),render(true))},true);
+h&&(e.stopImmediatePropagation(),h==1&&render(true))},true);
 }catch(err){window.__errs=(window.__errs||[]).concat(String(err&&err.stack||err));console.error(err)}
 /* خانة المزيد: الختمة + رقم النسخة + آخر خطأ */
 try{if(get("lasterrv",0)!=59){set("lasterr","");}window.addEventListener("error",e=>{try{set("lasterr",String(e.message).slice(0,120)+" @"+String(e.filename||"").split("/").pop()+":"+e.lineno);set("lasterrv",59)}catch(_){}});
-{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٥${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
+{const mp0=morePage;morePage=()=>mp0().replace('<div class="tiles">','<div class="tiles">'+T("#more/khatma","📖","الختمة","تقدمك وورد اليوم وتذكيرك")+T("#more/duas","🤲","الأدعية","المنزل والسفر والطعام وغيرها")).replace(/<\/div>$/,`</div><p class="small ver">نسخة التطبيق ٦٦${get("lasterr","")?` · آخر خطأ: ${get("lasterr","")}`:""}</p>`)}
 }catch(err){console.error(err)}
 onhashchange=()=>render();
 /* حركة ثلاثية الأبعاد خفيفة عند اللمس */
 try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let el=null;const sel3=".home2>.hero,.home2>.chal2,.home2>.verse2,.home2>.wird2,.home2>.nudge,.home2>.times,.home2>.qlog,.home2>.fastc,.home2 .grid>*";
-const tilt=(e,t)=>{const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(700px) rotateY(${(px*10).toFixed(1)}deg) rotateX(${(-py*10).toFixed(1)}deg) scale(.985)`};
+let raf=0;const tilt=(e,t)=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(700px) rotateY(${(px*12).toFixed(1)}deg) rotateX(${(-py*12).toFixed(1)}deg) translateZ(0) scale(.985)`;t.style.boxShadow=`${(-px*16).toFixed(0)}px ${(py*14+10).toFixed(0)}px 24px #00000040`})};
 document.addEventListener("pointerdown",e=>{const t=e.target.closest(sel3);if(t){el=t;t.style.transition="transform .08s";tilt(e,t)}},{passive:true});
 document.addEventListener("pointermove",e=>{el&&tilt(e,el)},{passive:true});
-const end=()=>{if(el){el.style.transition="transform .45s cubic-bezier(.2,.9,.3,1.3)";el.style.transform="";const t=el;setTimeout(()=>{t.style.transition=""},500);el=null}};
+const end=()=>{if(el){el.style.transition="transform .5s cubic-bezier(.2,.9,.3,1.3),box-shadow .5s";el.style.transform="";el.style.boxShadow="";const t=el;setTimeout(()=>{t.style.transition=""},500);el=null}};
 document.addEventListener("pointerup",end,{passive:true});document.addEventListener("pointercancel",end,{passive:true})}}catch(err){console.error(err)}
 render(true);
 document.documentElement.classList.add("xr");
